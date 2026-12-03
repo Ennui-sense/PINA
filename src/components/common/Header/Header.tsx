@@ -1,47 +1,58 @@
 import "./Header.scss";
 
-import Menu from "~/components/ui/Menu/Menu";
+import Navigation from "../Navigation/Navigation";
 import BurgerButton from "~/components/ui/BurgerButton/BurgerButton";
 
-import Logo from "../Logo/Logo";
-import HeaderModal from "../HeaderModal/HeaderModal";
+import Logo from "~/components/common/Logo/Logo";
+import MobileMenu from "~/components/common/MobileMenu/MobileMenu";
 
 import { useMediaQuery } from "~/hooks/useMediaQuery";
-import type { MouseEvent } from "react";
-import { useDialog } from "~/hooks/useDialog";
+import { useRef } from "react";
+import clsx from "clsx";
 
-const Header = () => {
-  const isDesktop = useMediaQuery("desktop");
+interface HeaderProps {
+  variant: "red" | "yellow" | "green";
+}
+
+const Header = ({ variant }: HeaderProps) => {
   const isMobileSmall = useMediaQuery("mobile-s");
 
-  const { dialogRef, openDialog, closeDialog } = useDialog();
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
-  const handleOpen = (event: MouseEvent<HTMLButtonElement>) => {
-    openDialog(event.currentTarget, event.detail > 0);
+  const handleOpen = () => {
+    const dialog = dialogRef.current;
+
+    if (dialog && !dialog.open) {
+      dialog.showModal();
+    }
+  };
+
+  const handleClose = () => {
+    dialogRef.current?.close();
   };
 
   return (
-    <header className="header">
+    <header className={clsx("header", `header--${variant}`)}>
       <div className="header__inner container">
+        <Logo
+          className="header__logo"
+          direction={isMobileSmall ? "column" : "row"}
+          theme={variant === "red" ? "light" : "dark"}
+        />
+
         {!isMobileSmall ? (
-          <Menu
-            className="header__menu"
-            direction={isDesktop ? "row" : "column"}
-          />
+          <Navigation className="header__menu" direction="column" />
         ) : (
-          <>
-            <Logo className="header__logo" direction="column" />
-            <BurgerButton
-              className="header__burger-button"
-              onClick={handleOpen}
-            />
-          </>
+          <BurgerButton
+            className="header__burger-button"
+            onClick={handleOpen}
+          />
         )}
       </div>
 
-      <HeaderModal
+      <MobileMenu
         className="header__modal"
-        onClose={closeDialog}
+        onClose={handleClose}
         ref={dialogRef}
       />
     </header>

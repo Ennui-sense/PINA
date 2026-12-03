@@ -7,8 +7,15 @@ export function formatMessage(data: RequestFormValues) {
 <b>Имя</b>: ${data.name};
 <b>Номер телефона</b>: <code>${data.contact}</code>`;
 
-  if (Object.values(data).filter((value) => value)) {
-    message += `\n\nДополнительная информация:\n\n`;
+  const hasAdditionalInfo = [
+    data.date,
+    data.guests,
+    data.eventFormat,
+    data.comment,
+  ].some((value) => Boolean(value?.trim()));
+
+  if (hasAdditionalInfo) {
+    message += "\n\nДополнительная информация:\n\n";
   }
 
   if (data.date) {

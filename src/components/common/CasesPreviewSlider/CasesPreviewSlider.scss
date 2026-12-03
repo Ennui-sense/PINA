@@ -1,0 +1,39 @@
+@use "~/styles/helpers" as *;
+
+.cases-preview-slider {
+  width: 100%;
+
+  .swiper-wrapper {
+    padding-block: rem(20);
+  }
+
+  .cases-preview-slider__slide {
+    display: flex;
+    height: auto;
+  }
+
+  &__pagination {
+    display: flex;
+    justify-content: center;
+
+    &-button {
+      @include square(rem(32));
+      @include button-reset;
+      @include flex-center(true);
+
+      border-radius: 50%;
+      background-color: transparent;
+
+      &::before {
+        content: "";
+        @include square(rem(12));
+        border-radius: 50%;
+        background-color: var(--color-accent-red-40);
+      }
+
+      &--active::before {
+        background-color: var(--color-accent-red);
+      }
+    }
+  }
+}

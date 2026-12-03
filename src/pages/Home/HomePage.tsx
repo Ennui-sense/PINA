@@ -1,25 +1,26 @@
-import "./HomePage.scss";
 import MainLayout from "~/layouts/MainLayout/MainLayout";
 
-import Hero from "./sections/Hero/Hero";
-import About from "./sections/About/About";
-import Cases from "./sections/Cases/Cases";
+import HomeHero from "./sections/HomeHero/HomeHero";
+import AboutBar from "./sections/AboutBar/AboutBar";
+import CasesPreview from "./sections/CasesPreview/CasesPreview";
 import Faq from "./sections/Faq/Faq";
-import Price from "./sections/Price/Price";
-import Request from "./sections/Request/Request";
+import PriceComposition from "./sections/PriceComposition/PriceComposition";
 
+import HomeHeader from "./components/HomeHeader/HomeHeader";
+
+import Request from "~/sections/Request/Request";
 import Cta from "~/sections/Cta/Cta";
 
 const HomePage = () => {
   return (
-    <MainLayout>
+    <MainLayout className="home-page" header={<HomeHeader />}>
       <title>PINA. | Главная</title>
 
-      <Hero />
-      <About />
-      <Cases />
+      <HomeHero />
+      <AboutBar />
+      <CasesPreview />
       <Faq />
-      <Price />
+      <PriceComposition />
       <Cta />
       <Request />
     </MainLayout>

@@ -1,10 +1,10 @@
 import "./Faq.scss";
 
-import Section from "~/layouts/Section/Section";
+import Section from "~/components/ui/Section/Section";
 
-import { APPROACH_ITEMS } from "~/data";
+import { FAQ_ITEMS } from "./faq.data";
 
-import starImageSrc from "~/assets/images/optimized/star-840.webp";
+import starImageSrc from "~/assets/images/star.png";
 
 const Faq = () => {
   return (
@@ -18,7 +18,7 @@ const Faq = () => {
     >
       <div className="faq__inner">
         <dl className="faq__list">
-          {APPROACH_ITEMS.map(({ id, title, description }) => (
+          {FAQ_ITEMS.map(({ id, title, description }) => (
             <div className="faq__item" key={id}>
               <dt className="faq__title h3">{title}</dt>
               <dd className="faq__description">{description}</dd>
@@ -34,7 +34,6 @@ const Faq = () => {
         width={420}
         height={460}
         loading="lazy"
-        decoding="async"
       />
     </Section>
   );

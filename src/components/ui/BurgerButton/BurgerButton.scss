@@ -6,5 +6,5 @@
 	@include square(rem(32));
 
 	background-color: transparent;
-	color: var(--color-accent-red)
+	color: inherit;
 }

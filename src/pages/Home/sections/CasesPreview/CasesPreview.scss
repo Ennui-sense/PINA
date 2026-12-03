@@ -1,0 +1,39 @@
+@use "~/styles/helpers" as *;
+
+.cases-preview {
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(80);
+    align-items: center;
+
+    @include desktop-l {
+      row-gap: rem(48);
+    }
+
+    @include tablet {
+      row-gap: rem(32);
+    }
+
+    @include mobile-s {
+      flex-direction: column;
+    }
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: rem(40);
+
+    @include desktop {
+      column-gap: rem(32);
+    }
+
+    @include tablet {
+      display: flex;
+      flex-direction: column;
+      row-gap: rem(28);
+      width: 100%;
+    }
+  }
+}

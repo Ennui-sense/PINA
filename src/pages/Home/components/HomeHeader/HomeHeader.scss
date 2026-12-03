@@ -1,0 +1,28 @@
+@use "~/styles/helpers" as *;
+
+.home-header {
+	position: absolute;
+	right: 0;
+	top: rem(100);
+	width: 100%;
+  z-index: 100;
+
+  @include desktop-l {
+    top: rem(75);
+  }
+
+  @include tablet {
+    top: rem(60);
+  }
+
+  @include mobile {
+    top: rem(40);
+  }
+
+  &__inner {
+    @include mobile-s {
+      display: flex;
+      justify-content: space-between;
+    }
+  }
+}

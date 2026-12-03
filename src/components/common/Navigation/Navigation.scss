@@ -1,0 +1,79 @@
+@use "~/styles/helpers" as *;
+
+.navigation {
+  &__list {
+    display: flex;
+    justify-content: end;
+  }
+
+  &--row {
+    .navigation__list {
+      column-gap: rem(60);
+
+      @include desktop {
+        column-gap: rem(48);
+      }
+
+      @include mobile {
+        column-gap: rem(32);
+      }
+    }
+
+    .navigation__link {
+      &:not([aria-current="page"]) {
+        @include hover(false) {
+          opacity: 0.6;
+        }
+      }
+    }
+  }
+
+  &--column {
+    .navigation__list {
+      flex-direction: column;
+      row-gap: rem(12);
+      text-align: end;
+    }
+
+    .navigation__link {
+      & svg {
+        width: rem(23);
+        height: rem(14);
+        display: none;
+				color: inherit
+      }
+
+      &:not([aria-current="page"]) {
+        @include hover(false) {
+          & svg {
+            display: block;
+          }
+        }
+      }
+    }
+  }
+
+  &__link {
+    font-size: rem(24);
+    align-items: center;
+    column-gap: rem(10);
+    transition-duration: var(--transition-duration);
+
+    @include desktop-l {
+      font-size: rem(20);
+    }
+
+    @include tablet {
+      font-size: rem(18);
+    }
+
+    &[aria-current="page"] {
+      text-decoration: underline;
+      pointer-events: none;
+    }
+
+    &:active {
+      opacity: 0.3;
+    }
+  }
+}

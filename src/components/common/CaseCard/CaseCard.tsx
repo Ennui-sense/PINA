@@ -1,20 +1,27 @@
 import "./CaseCard.scss";
 
-import type { Case } from "~/types";
+import type { Case } from "~/data/cases";
 
-interface CaseCarsProps {
+interface CaseCardProps {
   data: Case;
 }
 
-const CaseCard = ({ data }: CaseCarsProps) => {
+const CaseCard = ({ data }: CaseCardProps) => {
   const { imageSrc, title, description, date } = data;
 
   return (
     <article className="case-card">
       <div className="case-card__inner">
         <div className="case-card__media">
-          <img src={imageSrc} alt="" className="case-card__image"
-            width={472} height={300} loading="lazy" decoding="async" />
+          <img
+            src={imageSrc}
+            alt=""
+            className="case-card__image"
+            width={472}
+            height={300}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
 
         <div className="case-card__body">

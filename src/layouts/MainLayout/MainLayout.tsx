@@ -1,18 +1,19 @@
 import type { ReactNode } from "react";
 
-import Header from "~/components/common/Header/Header";
 import Footer from "~/components/common/Footer/Footer";
 
 interface MainLayoutProps {
   children: ReactNode;
+  header: ReactNode;
+  className?: string;
 }
 
-const MainLayout = ({ children }: MainLayoutProps) => {
+const MainLayout = ({ children, className, header }: MainLayoutProps) => {
   return (
     <>
-      <Header />
+      {header}
 
-      <main>{children}</main>
+      <main className={className}>{children}</main>
 
       <Footer />
     </>

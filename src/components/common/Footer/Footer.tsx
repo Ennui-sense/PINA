@@ -1,11 +1,11 @@
 import "./Footer.scss";
 
 import Logo from "../Logo/Logo";
-import Menu from "~/components/ui/Menu/Menu";
-import Socials from "~/components/ui/Socials/Socials";
+import Navigation from "../Navigation/Navigation";
+import SocialLinks from "../SocialLinks/SocialLinks";
 
-import bottlesImageSrc from "~/assets/images/optimized/bottles-754.webp";
-import glassImageSrc from "~/assets/images/optimized/glass-400.webp";
+import bottlesImageSrc from "~/assets/images/bottles.png";
+import glassImageSrc from "~/assets/images/glass.png";
 
 import { useMediaQuery } from "~/hooks/useMediaQuery";
 
@@ -18,12 +18,12 @@ const Footer = () => {
       <div className="footer__inner container">
         <div className="footer__top">
           <Logo direction="column" theme="light" />
-          <Menu
-            className="footer__menu"
+          <Navigation
+            className="footer__navigation"
             direction={!isMobile ? "row" : "column"}
           />
 
-					{isMobileSmall && <Socials className="footer__socials"/>}
+          {isMobileSmall && <SocialLinks className="footer__socials" />}
 
           <img
             src={bottlesImageSrc}
@@ -32,7 +32,6 @@ const Footer = () => {
             width={377}
             height={252}
             loading="lazy"
-            decoding="async"
           />
           {!isMobileSmall && (
             <img
@@ -42,7 +41,6 @@ const Footer = () => {
               width={150}
               height={150}
               loading="lazy"
-              decoding="async"
             />
           )}
         </div>
@@ -51,7 +49,7 @@ const Footer = () => {
           <p className="footer__text">Авторский выездной бар · Пермь</p>
 
           <div className="footer__info">
-            {!isMobileSmall && <Socials className="footer__socials" />}
+            {!isMobileSmall && <SocialLinks className="footer__socials" />}
 
             <small className="footer__copyright">
               © {new Date().getFullYear()}

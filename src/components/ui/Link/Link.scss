@@ -13,6 +13,7 @@
 		padding-inline: rem(60);
 		border-radius: var(--border-radius-large);
 		align-content: center;
+		transition-duration: var(--transition-duration);
 
 		@include desktop-l {
 			padding-inline: rem(48)
@@ -28,9 +29,9 @@
 		flex-shrink: 0;
 		
 		& svg {
+			transition-duration: var(--transition-duration);
 			height: 60%;
 			transform: rotate(-135deg);
-			transition-duration: var(--transition-duration);
 		}
 	}
 

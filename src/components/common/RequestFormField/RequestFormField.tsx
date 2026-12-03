@@ -1,12 +1,12 @@
 import "./RequestFormField.scss";
 
-import type { FormField } from "~/types";
+import type { RequestField } from "../RequestForm/requestForm.fields";
 
 import { InputMask } from "@react-input/mask";
 import clsx from "clsx";
 
 interface RequestFormFieldProps {
-  data: FormField;
+  data: RequestField;
   error?: string;
   onChange?: () => void;
 }

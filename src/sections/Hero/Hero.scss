@@ -1,0 +1,39 @@
+@use "~/styles/helpers" as *;
+
+.hero {
+  border-radius: 0 0 var(--border-radius-x-large) var(--border-radius-x-large);
+  padding-block: rem(80) rem(40);
+
+  &--red {
+    background-color: var(--color-accent-red);
+    color: var(--color-accent-yellow);
+  }
+
+  &--yellow {
+    background-color: var(--color-accent-yellow);
+    color: var(--color-accent-red);
+  }
+
+  &--green {
+    background-color: var(--color-accent-green);
+    color: var(--color-accent-red);
+  }
+
+  &__inner {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  &__body {
+    max-width: rem(750);
+  }
+
+  &__title {
+    margin-bottom: rem(16);
+  }
+
+  &__image {
+    object-fit: cover;
+    width: rem(400);
+  }
+}

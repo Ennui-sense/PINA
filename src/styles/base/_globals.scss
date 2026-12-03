@@ -1,7 +1,8 @@
 @use "./../helpers" as *;
 
-html:has(dialog[open]) {
-  background-color: rgba(0, 0, 0, 0.2)
+html:has(dialog:open) {
+  background-color: rgba(0, 0, 0, 0.2);
+	overflow: hidden;
 }
 
 body {
@@ -48,6 +49,15 @@ h6,
   font-weight: 700;
 }
 
+h1,
+.h1 {
+  font-size: 64px;
+  text-transform: uppercase;
+	font-family: var(--font-family-accent);
+	line-height: 1.1;
+	font-weight: 400;
+}
+
 h2,
 .h2 {
   font-size: rem(16);
@@ -70,10 +80,4 @@ h3,
 :not(input, textarea):focus-visible {
   outline: rem(2) solid var(--color-accent-red);
   outline-offset: rem(4);
-}
-
-// These two states are programmatic focus, not keyboard navigation.
-[data-dialog-initial-focus]:focus,
-[data-dialog-return-focus]:focus {
-  outline: none;
 }

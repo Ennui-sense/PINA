@@ -1,0 +1,50 @@
+@use "~/styles/helpers" as *;
+
+.request-result-modal {
+  border: none;
+  width: rem(480);
+  border-radius: var(--border-radius);
+  padding: rem(12) rem(12) rem(40);
+
+  &::backdrop {
+    background-color: rgba(0, 0, 0, 0.2);
+  }
+
+  &--success {
+    color: var(--color-success);
+
+    .request-result-modal__poster {
+      background-color: var(--color-success-light);
+    }
+  }
+
+  &--error {
+    color: var(--color-accent-red);
+
+    .request-result-modal__poster {
+      background-color: var(--color-accent-red-40);
+    }
+  }
+
+  &__poster {
+    @include flex-center;
+
+    border-radius: var(--border-radius);
+    position: relative;
+    padding-block: rem(10);
+    margin-bottom: rem(20);
+  }
+
+  &__status {
+    text-transform: none;
+    margin-bottom: rem(8);
+
+		&:focus {
+			outline: none;
+		}
+  }
+
+	&__close-button {
+		color: inherit;
+	}
+}

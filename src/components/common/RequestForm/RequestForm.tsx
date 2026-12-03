@@ -6,23 +6,23 @@ import type { SubmitEvent } from "react";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
-import { FORM_FIELDS } from "~/data";
+import { REQUEST_FIELDS } from "./requestForm.fields";
 
-import { URL_API } from "~/constants";
 import RequestFormField from "../RequestFormField/RequestFormField";
 
 import type { RequestFormValues } from "~/schemas/requestSchema";
-import { formatMessage } from "~/lib/formatResult";
 
-type FieldErorrs = Partial<Record<keyof RequestFormValues, string>>;
+import { sendRequest } from "./requestForm.api";
+
+type FieldErrors = Partial<Record<keyof RequestFormValues, string>>;
 
 interface RequestFormProps {
-  onOpenModal: (returnFocusTo: HTMLElement | null, fromPointer: boolean) => void;
-	setSuccess: (value: boolean) => void;
+  onOpenModal: (returnFocusTo: HTMLElement | null) => void;
+  setSuccess: (value: boolean) => void;
 }
 
 const RequestForm = ({ onOpenModal, setSuccess }: RequestFormProps) => {
-  const [errors, setErrors] = useState<FieldErorrs>({});
+  const [errors, setErrors] = useState<FieldErrors>({});
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const submittingRef = useRef(false);
 
@@ -35,18 +35,16 @@ const RequestForm = ({ onOpenModal, setSuccess }: RequestFormProps) => {
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
+
     if (submittingRef.current) return;
 
     const form = event.currentTarget;
     const submitter = event.nativeEvent.submitter;
-    const fromPointer = submitter !== null && !submitter.matches(":focus-visible");
-    const formData = new FormData(form);
-
-    const values = Object.fromEntries(formData.entries());
+    const values = Object.fromEntries(new FormData(form));
 
     submittingRef.current = true;
     setIsSubmitting(true);
-    let shouldOpenModal = false;
+
     let isSuccess = false;
 
     try {
@@ -54,51 +52,40 @@ const RequestForm = ({ onOpenModal, setSuccess }: RequestFormProps) => {
       const result = validateRequest(values);
 
       if (!result.success) {
-        const newErrors: FieldErorrs = {};
-        for (const field of FORM_FIELDS) {
-          newErrors[field.id] = result.errors[field.id]?.[0];
+        const fieldErrors: FieldErrors = {};
+
+        for (const field of REQUEST_FIELDS) {
+          fieldErrors[field.id] = result.errors[field.id]?.[0];
         }
-        setErrors(newErrors);
+
+        setErrors(fieldErrors);
         return;
       }
 
       setErrors({});
-      shouldOpenModal = true;
-      const response = await fetch(URL_API, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: import.meta.env.VITE_CHAT_ID,
-          parse_mode: "HTML",
-          text: formatMessage(result.data),
-        }),
-      });
 
-      if (!response.ok) {
-        throw new Error(`Error ${response.status}`);
-      }
+      await sendRequest(result.data);
 
       form.reset();
       isSuccess = true;
-    } catch (err) {
-      console.error(err);
-      shouldOpenModal = true;
+    } catch (error) {
+      console.error("Ошибка отправки заявки:", error);
     } finally {
       submittingRef.current = false;
-      // Render the correct status and re-enable the opener before focusing
-      // the dialog. This also makes its initial screen-reader announcement correct.
+
       flushSync(() => {
         setIsSubmitting(false);
         setSuccess(isSuccess);
       });
-      if (shouldOpenModal) onOpenModal(submitter, fromPointer);
     }
+
+    onOpenModal(submitter);
   }
 
   return (
     <form className="request-form" action="" onSubmit={handleSubmit} noValidate>
       <div className="request-form__fields">
-        {FORM_FIELDS.map((field) => (
+        {REQUEST_FIELDS.map((field) => (
           <RequestFormField
             data={field}
             key={field.id}

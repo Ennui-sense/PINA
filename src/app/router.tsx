@@ -2,6 +2,8 @@ import { createBrowserRouter } from 'react-router';
 
 import HomePage from '~/pages/Home/HomePage';
 import ContactsPage from '~/pages/Contacts/ContactsPage';
+import CasesPage from '~/pages/Cases/CasesPage';
+import PricePage from '~/pages/Price/PricePage';
 
 export const router = createBrowserRouter([
   {
@@ -11,6 +13,14 @@ export const router = createBrowserRouter([
   {
     path: '/contacts',
     Component: ContactsPage,
+  },
+  {
+    path: '/cases',
+    Component: CasesPage,
+  },
+  {
+    path: '/price',
+    Component: PricePage,
   },
   // {
   //   path: '*',
