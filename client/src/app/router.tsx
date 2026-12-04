@@ -1,0 +1,32 @@
+import { createBrowserRouter } from "react-router";
+
+import HomePage from "~/pages/Home/HomePage";
+import ContactsPage from "~/pages/Contacts/ContactsPage";
+import CasesPage from "~/pages/Cases/CasesPage";
+import PricePage from "~/pages/Price/PricePage";
+
+import { casesLoader } from "~/pages/Cases/cases.loader";
+
+export const router = createBrowserRouter([
+  {
+    path: "/",
+    Component: HomePage,
+  },
+  {
+    path: "/contacts",
+    Component: ContactsPage,
+  },
+  {
+    path: "/cases",
+    Component: CasesPage,
+    loader: casesLoader,
+  },
+  {
+    path: "/price",
+    Component: PricePage,
+  },
+  // {
+  //   path: '*',
+  //   Component: NotFoundPage,
+  // },
+]);

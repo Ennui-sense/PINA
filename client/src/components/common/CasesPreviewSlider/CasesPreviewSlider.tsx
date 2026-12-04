@@ -1,5 +1,5 @@
 import "swiper/css";
-import "./CasesPreviewSlider.scss"
+import "./CasesPreviewSlider.scss";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 

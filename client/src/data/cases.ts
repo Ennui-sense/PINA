@@ -3,7 +3,7 @@ import secondCaseImageSrc from "~/assets/images/cases/2.jpg";
 import thirdCaseImageSrc from "~/assets/images/cases/3.jpg";
 
 export type Case = {
-  id: number;
+  id: string;
   imageSrc: string;
   imagesSrc: string[];
   date: string;
@@ -21,7 +21,7 @@ export type Case = {
 
 export const CASES: Case[] = [
   {
-    id: 1,
+    id: "1",
     imageSrc: firstCaseImageSrc,
     imagesSrc: [firstCaseImageSrc, secondCaseImageSrc, thirdCaseImageSrc],
     date: "Июль 2026",
@@ -51,7 +51,7 @@ export const CASES: Case[] = [
     },
   },
   {
-    id: 2,
+    id: "2",
     imageSrc: secondCaseImageSrc,
     imagesSrc: [firstCaseImageSrc, secondCaseImageSrc, thirdCaseImageSrc],
     date: "Август 2026",
@@ -81,7 +81,7 @@ export const CASES: Case[] = [
     },
   },
   {
-    id: 3,
+    id: "3",
     imageSrc: thirdCaseImageSrc,
     imagesSrc: [firstCaseImageSrc, secondCaseImageSrc, thirdCaseImageSrc],
     date: "Август 2026",
@@ -111,7 +111,7 @@ export const CASES: Case[] = [
     },
   },
   {
-    id: 4,
+    id: "4",
     imageSrc: thirdCaseImageSrc,
     imagesSrc: [firstCaseImageSrc, secondCaseImageSrc, thirdCaseImageSrc],
     date: "Август 2026",
@@ -141,3 +141,46 @@ export const CASES: Case[] = [
     },
   },
 ];
+
+import { sanity } from "~/lib/sanity";
+
+const casesQuery = `
+  *[_type == "caseItem"] | order(sortOrder asc, _createdAt asc) {
+    "id": _id,
+    title,
+    description,
+    date,
+    "imageSrc": cover.asset->url,
+    "imagesSrc": coalesce(gallery[].asset->url, []),
+    "details": {
+      "format": {
+        "label": "Формат",
+        "value": details.format
+      },
+      "city": {
+        "label": "Город",
+        "value": details.city
+      },
+      "location": {
+        "label": "Локация",
+        "value": details.location
+      },
+      "guestsCount": {
+        "label": "Гости",
+        "value": details.guestsCount
+      },
+      "conception": {
+        "label": "Концепция",
+        "value": details.conception
+      },
+      "idea": {
+        "label": "Главная идея",
+        "value": details.idea
+      }
+    }
+  }
+`;
+
+export function getCases() {
+  return sanity.fetch<Case[]>(casesQuery);
+}

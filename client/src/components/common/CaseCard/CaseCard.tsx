@@ -6,8 +6,8 @@ import type { Case } from "~/data/cases";
 
 interface CaseCardProps {
   data: Case;
-  onClick: () => void;
-  isActiveCase: boolean;
+  onClick?: () => void;
+  isActiveCase?: boolean;
 }
 
 const CaseCard = ({ data, onClick, isActiveCase }: CaseCardProps) => {

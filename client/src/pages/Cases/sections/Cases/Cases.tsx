@@ -5,31 +5,37 @@ import Section from "~/components/ui/Section/Section";
 import CaseDetails from "~/components/common/CaseDetails/CaseDetails";
 import CaseCard from "~/components/common/CaseCard/CaseCard";
 
-import { CASES } from "~/data/cases";
+import { type Case } from "~/data/cases";
 
 import { useState } from "react";
 
 // import CasesPreviewSlider from "~/components/common/CasesPreviewSlider/CasesPreviewSlider";
 import { useMediaQuery } from "~/hooks/useMediaQuery";
 
-const Cases = () => {
+interface CasesProps {
+  cases: Case[];
+}
+
+const Cases = ({ cases }: CasesProps) => {
   const isMobile = useMediaQuery("mobile");
   const isTablet = useMediaQuery("tablet");
 
-  const [activeCaseId, setActiveCaseId] = useState<number | null>(1);
+  const [activeCaseId, setActiveCaseId] = useState<string | null>(
+    () => cases[0]?.id ?? null,
+  );
 
   const columnsCount = isMobile ? 2 : isTablet ? 1 : 3;
 
-  const activeCaseIndex = CASES.findIndex(
+  const activeCaseIndex = cases.findIndex(
     (caseData) => caseData.id === activeCaseId,
   );
 
-  const activeCase = CASES[activeCaseIndex];
+  const activeCase = cases[activeCaseIndex];
 
   const activeRowStart =
     Math.floor(activeCaseIndex / columnsCount) * columnsCount;
 
-  const handleClick = (id: number) => {
+  const handleClick = (id: string) => {
     setActiveCaseId((prevId) => (prevId !== id ? id : null));
   };
 
@@ -47,7 +53,7 @@ const Cases = () => {
             gridTemplateColumns: `repeat(${columnsCount}, minmax(0, 1fr))`,
           }}
         >
-          {CASES.map((caseData, index) => (
+          {cases.map((caseData, index) => (
             <>
               {activeCase && index === activeRowStart && (
                 <li className="cases__details">
