@@ -1,16 +1,23 @@
 import "./CaseCard.scss";
 
+import clsx from "clsx";
+
 import type { Case } from "~/data/cases";
 
 interface CaseCardProps {
   data: Case;
+  onClick: () => void;
+  isActiveCase: boolean;
 }
 
-const CaseCard = ({ data }: CaseCardProps) => {
+const CaseCard = ({ data, onClick, isActiveCase }: CaseCardProps) => {
   const { imageSrc, title, description, date } = data;
 
   return (
-    <article className="case-card">
+    <article
+      className={clsx("case-card", isActiveCase && "case-card--active")}
+      onClick={onClick}
+    >
       <div className="case-card__inner">
         <div className="case-card__media">
           <img

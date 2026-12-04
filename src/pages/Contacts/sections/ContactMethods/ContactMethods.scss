@@ -14,6 +14,10 @@
     position: relative;
 		align-items: center;
 
+		@include hover(false) {
+			opacity: 0.6;
+		}
+
 		&:has(.contact-methods__link-description) {
 			align-items: start;
 		}
@@ -30,6 +34,14 @@
 
     &-label {
       font-size: rem(24);
+
+			@include tablet {
+				font-size: rem(20);
+			}
+
+			@include mobile {
+				font-size: rem(18);
+			}
     }
 		
     &-description {

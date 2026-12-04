@@ -23,10 +23,10 @@
   &__list {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    column-gap: rem(40);
+    column-gap: rem(32);
 
     @include desktop {
-      column-gap: rem(32);
+      column-gap: rem(24);
     }
 
     @include tablet {

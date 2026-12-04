@@ -10,8 +10,8 @@ import { useState, useRef } from "react";
 
 const Request = () => {
   const [success, setSuccess] = useState<boolean>(false);
-	
-	const isTablet = useMediaQuery("tablet");
+
+  const isTablet = useMediaQuery("tablet");
 
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -37,7 +37,7 @@ const Request = () => {
       direction={!isTablet ? "row" : "column"}
     >
       <div className="request__body">
-        <p className="request__title h3">Заявка на выездной бар</p>
+        <h3 className="request__title">Заявка на выездной бар</h3>
         <p className="request__description">Поля со звёздочкой обязательны</p>
 
         <RequestForm onOpenModal={openDialog} setSuccess={setSuccess} />

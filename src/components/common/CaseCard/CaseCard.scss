@@ -6,6 +6,16 @@
   box-shadow: var(--box-shadow);
   height: 100%;
 
+  &--active {
+    background-color: var(--color-accent-red);
+    color: var(--color-accent-yellow);
+
+    .case-card__date,
+    .case-card__description {
+      color: inherit;
+    }
+  }
+
   @include desktop {
     padding-bottom: rem(32);
   }
@@ -14,71 +24,71 @@
     padding: rem(8);
   }
 
-	@include mobile-s {
-		padding-bottom: rem(40);
-	}
-	
+  @include mobile-s {
+    padding-bottom: rem(40);
+  }
+
   @include hover(false) {
-		.case-card__image {
-			transform: scale(1.2);
+    .case-card__image {
+      transform: scale(1.2);
     }
   }
-	
-	&__inner {
-		@include tablet {
-			display: flex;
-			column-gap: rem(16);
-			align-items: center;
-		}
 
-		@include mobile-s {
-			flex-direction: column;
-			row-gap: rem(24);
-		}
-	}
-	
+  &__inner {
+    @include tablet {
+      display: flex;
+      column-gap: rem(16);
+      align-items: center;
+    }
+
+    @include mobile-s {
+      flex-direction: column;
+      row-gap: rem(16);
+    }
+  }
+
   &__media {
-		width: 100%;
+    width: 100%;
     height: rem(300);
     margin-bottom: rem(28);
     border-radius: rem(16);
     overflow: hidden;
-		position: relative;
-		
+    position: relative;
+
     @include desktop-l {
-			height: rem(250);
+      height: rem(250);
     }
-		
+
     @include desktop {
-			height: rem(220);
+      height: rem(220);
       margin-bottom: rem(24);
     }
-		
+
     @include tablet {
-			height: rem(200);
-			max-width: rem(320);
-			width: 100%;
-			margin-bottom: 0;
+      height: rem(200);
+      max-width: rem(320);
+      width: 100%;
+      margin-bottom: 0;
     }
 
-		@include mobile-s {
-			width: 100%;
-			height: auto;
-			aspect-ratio: 1.5 / 1;
-			max-width: 100%;
-		}
+    @include mobile-s {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      max-width: 100%;
+    }
 
-		&::after {
-			@include square(rem(24));
-	
-			content: "";
-			background-color: var(--color-light);
-			border-radius: 50%;
-			box-shadow: var(--box-shadow-alt);
-			position: absolute;
-			top: rem(20);
-			right: rem(20);
-		}
+    &::after {
+      @include square(rem(24));
+
+      content: "";
+      background-color: var(--color-light);
+      border-radius: 50%;
+      box-shadow: var(--box-shadow-alt);
+      position: absolute;
+      top: rem(20);
+      right: rem(20);
+    }
   }
 
   &__image {
@@ -117,14 +127,23 @@
     @include tablet {
       margin-bottom: rem(8);
     }
+
+		@include mobile {
+			font-size: rem(18);
+		}
   }
 
   &__description {
     max-width: 75%;
     color: var(--color-accent-red-80);
 
-		@include tablet {
-			max-width: 75%;
+    @include tablet {
+      max-width: 75%;
+    }
+
+		@include mobile {
+			max-width: 100%;
+			font-size: rem(14);
 		}
   }
 }

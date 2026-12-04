@@ -15,7 +15,7 @@ interface HeaderProps {
 }
 
 const Header = ({ variant }: HeaderProps) => {
-  const isMobileSmall = useMediaQuery("mobile-s");
+  const isMobile = useMediaQuery("mobile");
 
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -36,11 +36,11 @@ const Header = ({ variant }: HeaderProps) => {
       <div className="header__inner container">
         <Logo
           className="header__logo"
-          direction={isMobileSmall ? "column" : "row"}
+          direction={isMobile ? "column" : "row"}
           theme={variant === "red" ? "light" : "dark"}
         />
 
-        {!isMobileSmall ? (
+        {!isMobile ? (
           <Navigation className="header__menu" direction="column" />
         ) : (
           <BurgerButton

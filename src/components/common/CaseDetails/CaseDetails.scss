@@ -1,0 +1,166 @@
+@use "~/styles/helpers" as *;
+
+.case-details {
+  padding-block: rem(40) rem(80);
+  position: relative;
+
+  @include mobile {
+    padding-block: rem(40);
+  }
+
+  &::after,
+  &::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    left: 0;
+    height: rem(1);
+    background-color: var(--color-accent-red-40);
+  }
+
+  &::after {
+    bottom: 0;
+  }
+
+  &::before {
+    top: 0;
+  }
+
+  &__header {
+    margin-bottom: rem(40);
+  }
+
+  &__date {
+    margin-bottom: rem(4);
+  }
+
+  &__body {
+    display: flex;
+    column-gap: rem(80);
+
+    @include desktop-l {
+      column-gap: rem(60);
+    }
+
+    @include tablet {
+      flex-direction: column;
+      row-gap: rem(80);
+    }
+
+    @include mobile {
+      row-gap: rem(40);
+    }
+  }
+
+  &__gallery {
+    display: flex;
+    column-gap: rem(16);
+    flex: 0 0 rem(644);
+
+    @include desktop {
+      flex: 0 0 rem(516);
+    }
+
+    @include tablet {
+      flex-direction: column-reverse;
+      row-gap: rem(16);
+    }
+  }
+
+  &__images {
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(16);
+    flex: 0 0 rem(116);
+
+    @include desktop {
+      flex: 0 0 rem(100);
+    }
+
+    @include tablet {
+      flex-direction: row;
+      column-gap: rem(16);
+    }
+
+		@include mobile {
+			flex: 0 0 rem(80)
+		}
+  }
+
+  &__thumbnail {
+    @include button-reset;
+
+    border-radius: var(--border-radius);
+
+    &[aria-pressed="true"] {
+      box-shadow: 0 0 0 rem(3) var(--color-accent-red);
+    }
+
+    @include mobile {
+      width: calc((100% - 3rem) / 4);
+      border-radius: var(--border-radius-small);
+    }
+
+    @include mobile-s {
+      height: rem(80);
+    }
+  }
+
+  &__image {
+    @include square(rem(116));
+
+    object-fit: cover;
+    border-radius: inherit;
+
+    @include desktop {
+      @include square(rem(100));
+    }
+
+    @include tablet {
+      @include square(rem(128));
+    }
+
+    @include mobile {
+      @include square(100%);
+    }
+  }
+
+  &__main-image {
+    @include square(rem(512));
+
+    object-fit: cover;
+    flex-shrink: 0;
+    border-radius: var(--border-radius);
+
+    @include desktop {
+      @include square(rem(400));
+    }
+
+    @include tablet {
+      width: 100%;
+    }
+  }
+
+  &__info {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: rem(20) rem(40);
+    align-content: start;
+
+    @include mobile {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(4);
+  }
+
+  &__value {
+    @include fluid-text(20, 16);
+  }
+}

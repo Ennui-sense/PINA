@@ -2,6 +2,8 @@ import "./Hero.scss";
 
 import clsx from "clsx";
 
+import { useMediaQuery } from "~/hooks/useMediaQuery";
+
 interface HeroProps {
   title: string;
   description: string;
@@ -10,6 +12,8 @@ interface HeroProps {
 }
 
 const Hero = ({ title, description, imageSrc, variant }: HeroProps) => {
+  const isMobile = useMediaQuery("mobile");
+
   return (
     <div className={clsx("hero", `hero--${variant}`)}>
       <div className="hero__inner container">
@@ -18,13 +22,15 @@ const Hero = ({ title, description, imageSrc, variant }: HeroProps) => {
           <p className="hero__description">{description}</p>
         </div>
 
-        <img
-          src={imageSrc}
-          alt=""
-          width={500}
-          height={350}
-          className="hero__image"
-        />
+        {!isMobile && (
+          <img
+            src={imageSrc}
+            alt=""
+            width={500}
+            height={350}
+            className="hero__image"
+          />
+        )}
       </div>
     </div>
   );

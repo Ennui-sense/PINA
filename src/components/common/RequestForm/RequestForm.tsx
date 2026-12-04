@@ -24,6 +24,8 @@ interface RequestFormProps {
 const RequestForm = ({ onOpenModal, setSuccess }: RequestFormProps) => {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [commentLength, setCommentLength] = useState<number>(0);
+
   const submittingRef = useRef(false);
 
   function clearFieldError(field: keyof RequestFormValues) {
@@ -83,14 +85,29 @@ const RequestForm = ({ onOpenModal, setSuccess }: RequestFormProps) => {
   }
 
   return (
-    <form className="request-form" action="" onSubmit={handleSubmit} noValidate>
+    <form
+      className="request-form"
+      action=""
+      onSubmit={handleSubmit}
+      noValidate
+      onReset={() => setCommentLength(0)}
+    >
       <div className="request-form__fields">
         {REQUEST_FIELDS.map((field) => (
           <RequestFormField
             data={field}
             key={field.id}
             error={errors[field.id]}
-            onChange={() => clearFieldError(field.id)}
+            characterCount={
+              field.type === "textarea" ? commentLength : undefined
+            }
+            onChange={(event) => {
+              clearFieldError(field.id);
+
+              if (field.type === "textarea") {
+                setCommentLength(event.currentTarget.value.length);
+              }
+            }}
           />
         ))}
       </div>

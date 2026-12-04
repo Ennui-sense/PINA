@@ -2,7 +2,11 @@
 
 .hero {
   border-radius: 0 0 var(--border-radius-x-large) var(--border-radius-x-large);
-  padding-block: rem(80) rem(40);
+  padding-block: rem(20) rem(40);
+
+	@include mobile {
+		padding-block: rem(40) rem(80);
+	}
 
   &--red {
     background-color: var(--color-accent-red);
@@ -22,18 +26,52 @@
   &__inner {
     display: flex;
     justify-content: space-between;
+
+		@include mobile {
+			flex-direction: column;
+			row-gap: rem(40);
+		}
   }
 
   &__body {
     max-width: rem(750);
+
+		@include desktop {
+			max-width: rem(600);
+		}
+		
+		@include tablet {
+			max-width: rem(400);
+		}
+
+		@include mobile {
+			max-width: 100%;
+		}
   }
 
   &__title {
     margin-bottom: rem(16);
   }
 
+	&__description {
+		@include fluid-text(24, 16);
+	}
+
   &__image {
-    object-fit: cover;
+    object-fit: contain;
     width: rem(400);
+		height: auto;
+		
+		@include desktop-l {
+			width: rem(300);
+		}
+
+		@include tablet {
+			width: rem(200);
+		}
+
+		@include mobile {
+			width: 70%;
+		}
   }
 }

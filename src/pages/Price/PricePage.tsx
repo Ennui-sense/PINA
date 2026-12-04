@@ -12,7 +12,7 @@ const PricePage = () => {
       <title>PINA. | Прайс</title>
       <Hero
         title="Выберите свой формат"
-        description="Lorem ipsum dolor sit amet consectetur adipisicing elit. Cum quidem laboriosam architecto unde at excepturi provident! Quo, totam harum ad voluptates non a rem facilis dolor, laboriosam earum consectetur quas repudiandae voluptatum expedita ea?"
+        description="Камерный вечер или большой праздник — найдём подходящий формат бара. Рассказываем, что входит в работу и от чего зависит стоимость."
         imageSrc={moneyImageSrc}
         variant="green"
       />

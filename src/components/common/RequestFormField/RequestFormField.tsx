@@ -3,15 +3,24 @@ import "./RequestFormField.scss";
 import type { RequestField } from "../RequestForm/requestForm.fields";
 
 import { InputMask } from "@react-input/mask";
+
 import clsx from "clsx";
+
+import type { ChangeEventHandler } from "react";
 
 interface RequestFormFieldProps {
   data: RequestField;
   error?: string;
-  onChange?: () => void;
+  characterCount?: number;
+  onChange?: ChangeEventHandler<HTMLInputElement | HTMLTextAreaElement>;
 }
 
-const RequestFormField = ({ data, error, onChange }: RequestFormFieldProps) => {
+const RequestFormField = ({
+  data,
+  error,
+  onChange,
+  characterCount,
+}: RequestFormFieldProps) => {
   const {
     id,
     label,
@@ -37,10 +46,18 @@ const RequestFormField = ({ data, error, onChange }: RequestFormFieldProps) => {
 
   return (
     <div className="request-form-field">
-      <label htmlFor={id} className="request-form-field__label">
-        {label}
-        {required && " *"}
-      </label>
+      <div className="request-form-field__header">
+        <label htmlFor={id} className="request-form-field__label">
+          {label}
+          {required && " *"}
+        </label>
+
+        {type === "textarea" && (
+          <p className="request-form-field__length">
+            {characterCount}/{maxLength}
+          </p>
+        )}
+      </div>
 
       {type === "textarea" ? (
         <textarea
@@ -53,20 +70,30 @@ const RequestFormField = ({ data, error, onChange }: RequestFormFieldProps) => {
           {...inputProps}
           {...maskOptions}
           type="tel"
-          className={clsx("request-form-field__input", error && "request-form-field__input--error")}
+          className={clsx(
+            "request-form-field__input",
+            error && "request-form-field__input--error",
+          )}
         />
       ) : (
         <input
           {...inputProps}
           type={inputType}
-          className={clsx("request-form-field__input", error && "request-form-field__input--error")}
+          className={clsx(
+            "request-form-field__input",
+            error && "request-form-field__input--error",
+          )}
           min={min}
           max={max}
           maxLength={maxLength}
         />
       )}
 
-      {error && <p id={`${id}-error`} className="request-form-field__error">{error}</p>}
+      {error && (
+        <p id={`${id}-error`} className="request-form-field__error">
+          {error}
+        </p>
+      )}
     </div>
   );
 };

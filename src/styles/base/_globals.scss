@@ -51,7 +51,8 @@ h6,
 
 h1,
 .h1 {
-  font-size: 64px;
+  @include fluid-text(64, 48);
+	
   text-transform: uppercase;
 	font-family: var(--font-family-accent);
 	line-height: 1.1;
@@ -60,21 +61,14 @@ h1,
 
 h2,
 .h2 {
-  font-size: rem(16);
-  text-transform: uppercase;
+	@include fluid-text(16, 14);
 
-  @include tablet {
-    font-size: rem(14);
-  }
+  text-transform: uppercase;
 }
 
 h3,
 .h3 {
-  font-size: rem(28);
-
-  @include desktop-l {
-    font-size: rem(24);
-  }
+	@include fluid-text(28, 24);
 }
 
 :not(input, textarea):focus-visible {

@@ -1,0 +1,18 @@
+@use "~/styles/helpers" as *;
+
+.cases {
+	&__list {
+		display: grid;
+		column-gap: rem(20);
+		row-gap: rem(40);
+		padding-block: rem(40) 0;
+
+		@include mobile {
+			padding-block: 0;
+		}
+	}
+
+	&__details {
+		grid-column: 1 / -1;
+	}
+}

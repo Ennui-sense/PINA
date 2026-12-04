@@ -14,7 +14,7 @@ const PriceComposition = () => {
       description="Точная стоимость зависит от количества гостей, времени работы и коктейльной карты. Алкоголь и ингредиенты оплачиваются отдельно"
     >
       <div className="price__inner">
-        <p className="price__text h3">Что входит</p>
+        <h3 className="price__text">Что входит</h3>
 
         <ul className="price__list">
           {PRICE_INCLUSIONS.map(({ id, text }) => (

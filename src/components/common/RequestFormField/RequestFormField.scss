@@ -10,11 +10,11 @@
     }
   }
 
-  &__label {
-    font-weight: 700;
-    font-size: rem(16);
-    text-transform: uppercase;
+  &__header {
     margin-bottom: rem(12);
+    display: flex;
+    justify-content: space-between;
+    font-size: rem(16);
 
     @include desktop-l {
       font-size: rem(14);
@@ -24,6 +24,15 @@
       margin-bottom: rem(8);
     }
   }
+
+  &__label {
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+	&__length {
+		color: var(--color-accent-red-60);
+	}
 
   &__input {
     height: var(--button-height);
@@ -35,7 +44,7 @@
     font-size: rem(16);
     font-weight: 500;
     color: var(--color-accent-red);
-		background-color: var(--color-light);
+    background-color: var(--color-light);
 
     @include tablet {
       font-size: rem(14);
@@ -73,8 +82,8 @@
     margin-top: rem(8);
     text-decoration: underline;
 
-		@include mobile-s {
-			font-size: rem(14);
-		}
+    @include mobile-s {
+      font-size: rem(14);
+    }
   }
 }
