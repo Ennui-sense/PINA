@@ -6,12 +6,16 @@ import Link from "~/components/ui/Link/Link";
 import CaseCard from "~/components/common/CaseCard/CaseCard";
 import CasesPreviewSlider from "~/components/common/CasesPreviewSlider/CasesPreviewSlider";
 
-import { CASES } from "~/data/cases";
-
 import { useMediaQuery } from "~/hooks/useMediaQuery";
 
-const CasesPreview = () => {
-  const isMobileSmall = useMediaQuery("mobile-s");
+import type { Case } from "~/data/cases";
+
+interface CasesPreviewProps {
+  cases: Case[];
+}
+
+const CasesPreview = ({ cases }: CasesPreviewProps) => {
+  const isMobile = useMediaQuery("mobile");
 
   return (
     <Section
@@ -21,13 +25,13 @@ const CasesPreview = () => {
       description="Выездная подача и авторские коктейли из портфолио PINA."
     >
       <div className="cases-preview__inner">
-        {isMobileSmall ? (
-          <CasesPreviewSlider />
+        {isMobile ? (
+          <CasesPreviewSlider cases={cases} />
         ) : (
           <ul className="cases-preview__list">
-            {CASES.map((caseData) => (
+            {cases.map((caseData) => (
               <li className="cases-preview__item" key={caseData.id}>
-                <CaseCard data={caseData} />
+                <CaseCard data={caseData} isPreviewCard />
               </li>
             ))}
           </ul>

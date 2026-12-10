@@ -12,7 +12,9 @@ const CaseDetails = ({ data }: CaseDetailsProps) => {
   const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
 
   return (
-    <div className="case-details">
+    <div
+      className="case-details"
+    >
       <div className="case-details__header">
         <p className="case-details__date">{data.date}</p>
         <h3 className="case-details__title">{data.title}</h3>

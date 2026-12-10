@@ -22,15 +22,15 @@ const Hero = ({ title, description, imageSrc, variant }: HeroProps) => {
           <p className="hero__description">{description}</p>
         </div>
 
-        {!isMobile && (
-          <img
-            src={imageSrc}
-            alt=""
-            width={500}
-            height={350}
-            className="hero__image"
-          />
-        )}
+				<img
+					src={imageSrc}
+					alt=""
+					width={500}
+					height={350}
+					className="hero__image"
+				/>
+        {/* {!isMobile && (
+        )} */}
       </div>
     </div>
   );

@@ -1,15 +1,19 @@
-import "swiper/css";
 import "./CasesPreviewSlider.scss";
 
+import "swiper/css";
+
 import { Swiper, SwiperSlide } from "swiper/react";
-
 import { Pagination } from "swiper/modules";
-
-import { CASES } from "~/data/cases";
 
 import CaseCard from "~/components/common/CaseCard/CaseCard";
 
-const CasesPreviewSlider = () => (
+import type { Case } from "~/data/cases";
+
+interface CasesPreviewSliderProps {
+  cases: Case[];
+}
+
+const CasesPreviewSlider = ({ cases }: CasesPreviewSliderProps) => (
   <div className="cases-preview-slider">
     <Swiper
       modules={[Pagination]}
@@ -27,9 +31,9 @@ const CasesPreviewSlider = () => (
           `<button class="${className}" type="button" aria-label="Перейти к слайду ${index + 1}"></button>`,
       }}
     >
-      {CASES.map((caseData) => (
+      {cases.map((caseData) => (
         <SwiperSlide className="cases-preview-slider__slide" key={caseData.id}>
-          <CaseCard data={caseData} />
+          <CaseCard data={caseData} isPreviewCard/>
         </SwiperSlide>
       ))}
     </Swiper>

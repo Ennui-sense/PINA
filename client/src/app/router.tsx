@@ -6,11 +6,13 @@ import CasesPage from "~/pages/Cases/CasesPage";
 import PricePage from "~/pages/Price/PricePage";
 
 import { casesLoader } from "~/pages/Cases/cases.loader";
+import { homeLoader } from "~/pages/Home/home.loader";
 
 export const router = createBrowserRouter([
   {
     path: "/",
     Component: HomePage,
+		loader: homeLoader
   },
   {
     path: "/contacts",

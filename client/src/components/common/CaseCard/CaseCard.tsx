@@ -8,14 +8,24 @@ interface CaseCardProps {
   data: Case;
   onClick?: () => void;
   isActiveCase?: boolean;
+  isPreviewCard?: boolean;
 }
 
-const CaseCard = ({ data, onClick, isActiveCase }: CaseCardProps) => {
+const CaseCard = ({
+  data,
+  onClick,
+  isActiveCase,
+  isPreviewCard,
+}: CaseCardProps) => {
   const { imageSrc, title, description, date } = data;
 
   return (
     <article
-      className={clsx("case-card", isActiveCase && "case-card--active")}
+      className={clsx(
+        "case-card",
+        isActiveCase && "case-card--active",
+        isPreviewCard && "case-card--preview",
+      )}
       onClick={onClick}
     >
       <div className="case-card__inner">

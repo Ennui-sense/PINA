@@ -4,7 +4,22 @@
   border-radius: var(--border-radius);
   padding: rem(12) rem(12) rem(40);
   box-shadow: var(--box-shadow);
-  height: 100%;
+  width: 100%;
+  position: relative;
+
+  @include desktop {
+    padding-bottom: rem(32);
+  }
+
+  @include tablet {
+    padding: rem(8);
+  }
+
+  @include hover(false) {
+    .case-card__image {
+      transform: scale(1.2);
+    }
+  }
 
   &--active {
     background-color: var(--color-accent-red);
@@ -16,21 +31,61 @@
     }
   }
 
-  @include desktop {
-    padding-bottom: rem(32);
+  &--preview {
+    @include mobile {
+      padding: rem(12) rem(12) rem(40);
+
+      .case-card__inner {
+        flex-direction: column;
+      }
+
+      .case-card__media {
+        margin-bottom: rem(28);
+        max-width: 100%;
+      }
+    }
   }
 
-  @include tablet {
-    padding: rem(8);
-  }
+  &:not(.case-card--preview) {
+    @include mobile {
+      border-radius: 0 0 var(--border-radius) var(--border-radius);
+      padding: 0;
 
-  @include mobile-s {
-    padding-bottom: rem(40);
-  }
+      .case-card__media {
+        position: absolute;
+				inset: 0;
+        height: 100%;
+        max-width: 100%;
+        z-index: -1;
+        border-radius: 0 0 var(--border-radius) var(--border-radius);
 
-  @include hover(false) {
-    .case-card__image {
-      transform: scale(1.2);
+        &::before {
+          content: "";
+          inset: 0;
+          background-color: rgba(0, 0, 0, 0.5);
+          position: absolute;
+          border-radius: inherit;
+        }
+
+        &::after {
+          display: none;
+        }
+      }
+
+      .case-card__body {
+        color: var(--color-accent-yellow);
+        padding-block: rem(20) rem(40);
+      }
+
+      .case-card__date,
+      .case-card__description {
+        color: inherit;
+      }
+
+      &.case-card--active {
+        background: none;
+				outline: rem(3) solid var(--color-accent-red);
+      }
     }
   }
 
@@ -40,18 +95,13 @@
       column-gap: rem(16);
       align-items: center;
     }
-
-    @include mobile-s {
-      flex-direction: column;
-      row-gap: rem(16);
-    }
   }
 
   &__media {
     width: 100%;
     height: rem(300);
     margin-bottom: rem(28);
-    border-radius: rem(16);
+    border-radius: var(--border-radius-small);
     overflow: hidden;
     position: relative;
 
@@ -71,13 +121,6 @@
       margin-bottom: 0;
     }
 
-    @include mobile-s {
-      width: 100%;
-      height: auto;
-      aspect-ratio: 1 / 1;
-      max-width: 100%;
-    }
-
     &::after {
       @include square(rem(24));
 
@@ -86,24 +129,25 @@
       border-radius: 50%;
       box-shadow: var(--box-shadow-alt);
       position: absolute;
-      top: rem(20);
-      right: rem(20);
+      top: rem(12);
+      right: rem(12);
     }
   }
 
   &__image {
     width: 100%;
     height: 100%;
-    overflow: hidden;
     object-fit: cover;
-    border-radius: inherit;
+    object-position: top;
     transition-duration: var(--transition-duration);
+    border-radius: inherit;
   }
 
   &__body {
     display: flex;
     flex-direction: column;
     padding-inline: rem(8);
+    width: 100%;
   }
 
   &__date {
@@ -111,39 +155,18 @@
     margin-bottom: rem(4);
     color: var(--color-accent-red-60);
     text-transform: lowercase;
-
-    @include tablet {
-      font-size: rem(14);
-    }
   }
 
   &__title {
     margin-bottom: rem(12);
-
-    @include desktop-l {
-      margin-bottom: rem(10);
-    }
-
-    @include tablet {
-      margin-bottom: rem(8);
-    }
-
-		@include mobile {
-			font-size: rem(18);
-		}
   }
 
   &__description {
     max-width: 75%;
     color: var(--color-accent-red-80);
 
-    @include tablet {
-      max-width: 75%;
+    @include mobile {
+      max-width: 100%;
     }
-
-		@include mobile {
-			max-width: 100%;
-			font-size: rem(14);
-		}
   }
 }

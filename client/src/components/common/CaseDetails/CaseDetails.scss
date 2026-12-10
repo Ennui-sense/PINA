@@ -5,15 +5,18 @@
   position: relative;
 
   @include mobile {
-    padding-block: rem(40);
+    padding-block: rem(20);
+		margin-block: rem(20);
+		padding-inline: var(--container-padding-x);
   }
 
   &::after,
   &::before {
     content: "";
     position: absolute;
-    width: 100%;
-    left: 0;
+    width: calc(100% - 2 * var(--container-padding-x));
+    left: 50%;
+		transform: translateX(-50%);
     height: rem(1);
     background-color: var(--color-accent-red-40);
   }
@@ -28,6 +31,10 @@
 
   &__header {
     margin-bottom: rem(40);
+
+		@include mobile {
+			margin-bottom: rem(20);
+		}
   }
 
   &__date {
@@ -64,6 +71,7 @@
     @include tablet {
       flex-direction: column-reverse;
       row-gap: rem(16);
+			flex: 0 0 0;
     }
   }
 
@@ -98,7 +106,7 @@
 
     @include mobile {
       width: calc((100% - 3rem) / 4);
-      border-radius: var(--border-radius-small);
+      border-radius: var(--border-radius-x-small);
     }
 
     @include mobile-s {

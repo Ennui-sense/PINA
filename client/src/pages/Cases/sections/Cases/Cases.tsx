@@ -7,24 +7,54 @@ import CaseCard from "~/components/common/CaseCard/CaseCard";
 
 import { type Case } from "~/data/cases";
 
-import { useState } from "react";
+import { useState, useEffect, useRef, Fragment } from "react";
 
-// import CasesPreviewSlider from "~/components/common/CasesPreviewSlider/CasesPreviewSlider";
 import { useMediaQuery } from "~/hooks/useMediaQuery";
+
+import {
+  motion,
+  AnimatePresence,
+  LayoutGroup,
+  MotionConfig,
+} from "motion/react";
 
 interface CasesProps {
   cases: Case[];
 }
 
 const Cases = ({ cases }: CasesProps) => {
-  const isMobile = useMediaQuery("mobile");
   const isTablet = useMediaQuery("tablet");
 
   const [activeCaseId, setActiveCaseId] = useState<string | null>(
     () => cases[0]?.id ?? null,
   );
 
-  const columnsCount = isMobile ? 2 : isTablet ? 1 : 3;
+  const listRef = useRef<HTMLUListElement>(null);
+
+  useEffect(() => {
+    const list = listRef.current;
+
+    if (!list) return;
+
+    const syncHeights = () => {
+      const items = Array.from(
+        list.querySelectorAll(".case-card"),
+      ) as HTMLElement[];
+
+      console.log(items.map((item) => item.offsetHeight));
+
+      const maxHeight = Math.max(...items.map((item) => item.offsetHeight));
+      items.forEach((item) => (item.style.height = `${maxHeight}px`));
+    };
+
+    syncHeights();
+
+    window.addEventListener("resize", syncHeights);
+
+    return () => window.removeEventListener("resize", syncHeights);
+  }, []);
+
+  const columnsCount = isTablet ? 1 : 3;
 
   const activeCaseIndex = cases.findIndex(
     (caseData) => caseData.id === activeCaseId,
@@ -32,11 +62,16 @@ const Cases = ({ cases }: CasesProps) => {
 
   const activeCase = cases[activeCaseIndex];
 
-  const activeRowStart =
-    Math.floor(activeCaseIndex / columnsCount) * columnsCount;
+  const activeRowEnd =
+    activeCaseIndex === -1
+      ? -1
+      : Math.min(
+          (Math.floor(activeCaseIndex / columnsCount) + 1) * columnsCount,
+          cases.length,
+        ) - 1;
 
   const handleClick = (id: string) => {
-    setActiveCaseId((prevId) => (prevId !== id ? id : null));
+    setActiveCaseId((prevId) => (prevId === id ? null : id));
   };
 
   return (
@@ -47,38 +82,51 @@ const Cases = ({ cases }: CasesProps) => {
       description="От идеи до первого коктейля: показываем площадки, подачу и детали мероприятий, на которых работал наш бар."
     >
       <div className="cases__inner">
-        <ul
-          className="cases__list"
-          style={{
-            gridTemplateColumns: `repeat(${columnsCount}, minmax(0, 1fr))`,
+        <MotionConfig
+          reducedMotion="user"
+          transition={{
+            type: "tween",
+            duration: 0.3,
+            ease: "easeInOut",
           }}
         >
-          {cases.map((caseData, index) => (
-            <>
-              {activeCase && index === activeRowStart && (
-                <li className="cases__details">
-                  <CaseDetails data={activeCase} key={activeCase.id} />
-                </li>
-              )}
-              <li className="cases__item">
-                <CaseCard
-                  data={caseData}
-                  onClick={() => handleClick(caseData.id)}
-                  isActiveCase={caseData.id === activeCaseId}
-                />
-              </li>
-            </>
-          ))}
-        </ul>
-        {/* {isMobile ? (
-          <>
-            {activeCase && (
-              <CaseDetails data={activeCase} key={activeCase.id} />
-            )}
-            <CasesPreviewSlider />
-          </>
-        ) : (
-        )} */}
+          <LayoutGroup>
+            <ul
+              className="cases__list"
+              style={{
+                gridTemplateColumns: `repeat(${columnsCount}, minmax(0, 1fr))`,
+              }}
+              ref={listRef}
+            >
+              {cases.map((caseData, index) => (
+                <Fragment key={caseData.id}>
+                  <motion.li className="cases__item" layout="position">
+                    <CaseCard
+                      data={caseData}
+                      onClick={() => handleClick(caseData.id)}
+                      isActiveCase={caseData.id === activeCaseId}
+                    />
+                  </motion.li>
+
+                  <AnimatePresence mode="popLayout" initial={false}>
+                    {activeCase && index === activeRowEnd && (
+                      <motion.li
+                        key={activeCase.id}
+                        className="cases__details"
+                        layout="position"
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -12 }}
+                      >
+                        <CaseDetails data={activeCase} />
+                      </motion.li>
+                    )}
+                  </AnimatePresence>
+                </Fragment>
+              ))}
+            </ul>
+          </LayoutGroup>
+        </MotionConfig>
       </div>
     </Section>
   );
