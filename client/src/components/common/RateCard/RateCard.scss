@@ -7,22 +7,30 @@
   color: var(--color-accent-red);
   display: flex;
   align-items: center;
-  column-gap: rem(40);
-	padding-inline: rem(40);
+  column-gap: fluid(40, 10);
+	padding-inline: fluid(40, 12);
 	border-radius: var(--border-radius);
 	width: 100%;
+
+	&--active {
+		border: var(--border);
+	}
 
 	&::before {
 		content: "";
 		width: rem(1);
-		height: rem(100);
+		height: 10vh;
 		background-color: var(--color-accent-red-40);
-		order: 2
+		order: 2;
+
+		@include mobile {
+			display: none;
+		}
 	}
 
   &__image {
-    @include square(rem(200));
-
+    @include square(fluid(200, 100));
+	
     object-fit: cover;
 		order: 1
   }
@@ -34,13 +42,14 @@
 
   &__title {
     text-transform: uppercase;
-		margin-bottom: rem(8);
+		margin-bottom: fluid(8, 0);
   }
 
   &__price {
+		@include fluid-text(48, 32);
+
     font-family: var(--font-family-accent);
     font-weight: 400;
-    font-size: rem(44);
     text-transform: uppercase;
   }
 }

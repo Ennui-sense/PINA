@@ -4,6 +4,10 @@
 	&__inner {
 		display: flex;
 		column-gap: rem(40);
+		
+		@include tablet {
+			flex-direction: column;
+		}
 	}
 
 	&__cards {

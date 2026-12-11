@@ -3,12 +3,12 @@
 .rate-details {
 	box-shadow: var(--box-shadow);
 	border-radius: var(--border-radius);
-	padding: rem(40) rem(40) rem(60);
+	padding: fluid(40, 24) fluid(40, 24) fluid(60, 32);
 
 	&__header {
 		display: flex;
 		justify-content: space-between;
-		margin-bottom: rem(20);
+		margin-bottom: fluid(20, 10);
 	}
 
 	&__title {
@@ -21,9 +21,10 @@
 	}
 
 	&__item {
-		padding-block: rem(20);
+		@include fluid-text(24, 16);
+
+		padding-block: fluid(20, 10);
 		position: relative;
-		font-size: rem(24);
 
 		&::after {
 			content: "";

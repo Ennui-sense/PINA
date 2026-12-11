@@ -8,6 +8,7 @@ import RateCard from "~/components/common/RateCard/RateCard";
 import RateDetails from "~/components/common/RateDetails/RateDetails";
 
 import { useState } from "react";
+import { useMediaQuery } from "~/hooks/useMediaQuery";
 
 interface RatesProps {
   rates: Rate[];
@@ -15,6 +16,10 @@ interface RatesProps {
 
 const Rates = ({ rates }: RatesProps) => {
   const [activeRate, setActiveRate] = useState<Rate>(rates[0]);
+
+  const isTablet = useMediaQuery("tablet");
+
+  const activeRateIndex = rates.findIndex((rate) => rate.id === activeRate.id);
 
   const handleClick = (rate: Rate) => {
     setActiveRate(rate);
@@ -29,23 +34,36 @@ const Rates = ({ rates }: RatesProps) => {
     >
       <div className="rates__inner">
         <div className="rates__cards">
-          {rates.map(rate => (
-            <RateCard
-              key={rate.id}
-              onClick={() => handleClick(rate)}
-              imageSrc={rate.imageSrc}
-              title={rate.title}
-              price={rate.price}
-            />
+          {rates.map((rate, index) => (
+            <div className="rates__wrapper-card" key={rate.id}>
+              <RateCard
+                onClick={() => handleClick(rate)}
+                imageSrc={rate.imageSrc}
+                title={rate.title}
+                price={rate.price}
+                isActive={rate.id === activeRate.id}
+              />
+
+              {isTablet && index === activeRateIndex && (
+                <RateDetails
+                  title={activeRate.title}
+                  price={activeRate.price}
+                  inclusions={activeRate.inclusions}
+                  className="rates__details"
+                />
+              )}
+            </div>
           ))}
         </div>
 
-        <RateDetails
-          title={activeRate.title}
-          price={activeRate.price}
-          inclusions={activeRate.inclusions}
-					className="rates__details"
-        />
+        {!isTablet && (
+          <RateDetails
+            title={activeRate.title}
+            price={activeRate.price}
+            inclusions={activeRate.inclusions}
+            className="rates__details"
+          />
+        )}
       </div>
     </Section>
   );

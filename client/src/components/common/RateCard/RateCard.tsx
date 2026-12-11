@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import "./RateCard.scss";
 
 interface RateCardProps {
@@ -5,11 +6,22 @@ interface RateCardProps {
   title: string;
   price: number;
   onClick: () => void;
+  isActive: boolean;
 }
 
-const RateCard = ({ imageSrc, title, price, onClick }: RateCardProps) => {
+const RateCard = ({
+  imageSrc,
+  title,
+  price,
+  onClick,
+  isActive,
+}: RateCardProps) => {
   return (
-    <button className="rate-card" onClick={onClick}>
+    <button
+      className={clsx("rate-card", isActive && "rate-card--active")}
+      onClick={onClick}
+      type="button"
+    >
       <img
         src={imageSrc}
         alt=""
