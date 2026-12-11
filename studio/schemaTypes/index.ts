@@ -1,4 +1,4 @@
-import { menuItem } from "./menuItem"
 import { caseItem } from "./caseItem"
+import { rateItem } from "./rateItem"
 
-export const schemaTypes = [menuItem, caseItem]
+export const schemaTypes = [caseItem, rateItem]

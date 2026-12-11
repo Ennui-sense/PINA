@@ -1,0 +1,19 @@
+@use "~/styles/helpers" as *;
+
+.rates {
+	&__inner {
+		display: flex;
+		column-gap: rem(40);
+	}
+
+	&__cards {
+		display: flex;
+		flex-direction: column;
+		row-gap: rem(30);
+		flex-shrink: 0;
+	}
+
+	&__details {
+		width: 100%;
+	}
+}

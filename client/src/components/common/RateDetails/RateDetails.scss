@@ -1,0 +1,38 @@
+@use "~/styles/helpers" as *;
+
+.rate-details {
+	box-shadow: var(--box-shadow);
+	border-radius: var(--border-radius);
+	padding: rem(40) rem(40) rem(60);
+
+	&__header {
+		display: flex;
+		justify-content: space-between;
+		margin-bottom: rem(20);
+	}
+
+	&__title {
+		text-transform: uppercase;
+	}
+
+	&__list {
+		display: flex;
+		flex-direction: column;
+	}
+
+	&__item {
+		padding-block: rem(20);
+		position: relative;
+		font-size: rem(24);
+
+		&::after {
+			content: "";
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			width: 100%;
+			height: rem(1);
+			background-color: var(--color-accent-red-40);
+		}
+	}
+}

@@ -19,6 +19,49 @@ export type Case = {
   };
 };
 
+import { sanity } from "~/lib/sanity";
+
+const casesQuery = `
+  *[_type == "caseItem"] | order(sortOrder asc, _createdAt asc) {
+    "id": _id,
+    title,
+    description,
+    date,
+    "imageSrc": cover.asset->url,
+    "imagesSrc": coalesce(gallery[].asset->url, []),
+    "details": {
+      "format": {
+        "label": "Формат",
+        "value": details.format
+      },
+      "city": {
+        "label": "Город",
+        "value": details.city
+      },
+      "location": {
+        "label": "Локация",
+        "value": details.location
+      },
+      "guestsCount": {
+        "label": "Гости",
+        "value": details.guestsCount
+      },
+      "conception": {
+        "label": "Концепция",
+        "value": details.conception
+      },
+      "idea": {
+        "label": "Главная идея",
+        "value": details.idea
+      }
+    }
+  }
+`;
+
+export function getCases() {
+  return sanity.fetch<Case[]>(casesQuery);
+}
+
 export const CASES: Case[] = [
   {
     id: "1",
@@ -141,46 +184,3 @@ export const CASES: Case[] = [
     },
   },
 ];
-
-import { sanity } from "~/lib/sanity";
-
-const casesQuery = `
-  *[_type == "caseItem"] | order(sortOrder asc, _createdAt asc) {
-    "id": _id,
-    title,
-    description,
-    date,
-    "imageSrc": cover.asset->url,
-    "imagesSrc": coalesce(gallery[].asset->url, []),
-    "details": {
-      "format": {
-        "label": "Формат",
-        "value": details.format
-      },
-      "city": {
-        "label": "Город",
-        "value": details.city
-      },
-      "location": {
-        "label": "Локация",
-        "value": details.location
-      },
-      "guestsCount": {
-        "label": "Гости",
-        "value": details.guestsCount
-      },
-      "conception": {
-        "label": "Концепция",
-        "value": details.conception
-      },
-      "idea": {
-        "label": "Главная идея",
-        "value": details.idea
-      }
-    }
-  }
-`;
-
-export function getCases() {
-  return sanity.fetch<Case[]>(casesQuery);
-}

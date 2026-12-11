@@ -1,0 +1,46 @@
+@use "~/styles/helpers" as *;
+
+.rate-card {
+  @include button-reset;
+
+  background-color: var(--color-accent-green);
+  color: var(--color-accent-red);
+  display: flex;
+  align-items: center;
+  column-gap: rem(40);
+	padding-inline: rem(40);
+	border-radius: var(--border-radius);
+	width: 100%;
+
+	&::before {
+		content: "";
+		width: rem(1);
+		height: rem(100);
+		background-color: var(--color-accent-red-40);
+		order: 2
+	}
+
+  &__image {
+    @include square(rem(200));
+
+    object-fit: cover;
+		order: 1
+  }
+
+	&__body {
+		text-align: start;
+		order: 3
+	}
+
+  &__title {
+    text-transform: uppercase;
+		margin-bottom: rem(8);
+  }
+
+  &__price {
+    font-family: var(--font-family-accent);
+    font-weight: 400;
+    font-size: rem(44);
+    text-transform: uppercase;
+  }
+}

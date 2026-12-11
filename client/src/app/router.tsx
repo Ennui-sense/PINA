@@ -7,12 +7,13 @@ import PricePage from "~/pages/Price/PricePage";
 
 import { casesLoader } from "~/pages/Cases/cases.loader";
 import { homeLoader } from "~/pages/Home/home.loader";
+import { ratesLoader } from "~/pages/Price/price.loader";
 
 export const router = createBrowserRouter([
   {
     path: "/",
     Component: HomePage,
-		loader: homeLoader
+    loader: homeLoader,
   },
   {
     path: "/contacts",
@@ -26,6 +27,7 @@ export const router = createBrowserRouter([
   {
     path: "/price",
     Component: PricePage,
+    loader: ratesLoader,
   },
   // {
   //   path: '*',

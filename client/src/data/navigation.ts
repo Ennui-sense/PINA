@@ -9,7 +9,7 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
     href: "/",
   },
   {
-    label: "Прайс",
+    label: "Тарифы",
     href: "/price",
   },
   {
