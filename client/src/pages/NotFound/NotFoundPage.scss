@@ -1,0 +1,40 @@
+@use "~/styles/helpers" as *;
+
+.not-found {
+  height: 100vh;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  padding-bottom: rem(40);
+
+  &__inner {
+    display: flex;
+		column-gap: rem(150);
+    margin-top: auto;
+    width: 100%;
+  }
+
+  &__image {
+    object-fit: contain;
+    height: 80vh;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(16);
+		margin-bottom: rem(60);
+  }
+
+  &__code {
+    font-family: var(--font-family-accent);
+    font-weight: 400;
+    font-size: rem(144);
+		line-height: 1.1;
+  }
+
+	&__description {
+		max-width: rem(650);
+		font-size: rem(24);
+	}
+}

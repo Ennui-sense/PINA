@@ -3,8 +3,8 @@
 .home-hero {
   height: 100vh;
   position: relative;
-  margin-bottom: rem(60);
 	isolation: isolate;
+  margin-bottom: rem(60);
 
 	@include tablet {
 		margin-bottom: rem(24);

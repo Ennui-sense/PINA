@@ -15,6 +15,10 @@
 		flex-direction: column;
 		row-gap: rem(30);
 		flex-shrink: 0;
+
+		@include mobile {
+			row-gap: rem(16);
+		}
 	}
 
 	&__details {

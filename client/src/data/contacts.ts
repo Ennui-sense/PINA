@@ -18,13 +18,13 @@ export const SOCIAL_LINKS: SocialLink[] = [
     id: 1,
     Icon: VkIcon,
     label: "ВКонтакте",
-    href: "/",
+    href: "https://vk.ru/trak_er",
   },
   {
     id: 2,
     Icon: TelegramIcon,
     label: "Telegram",
-    href: "/",
+    href: "https://t.me/PINABAR",
   }
 ];
 
@@ -33,13 +33,13 @@ export const CONTACT_METHODS: ContactMethod[] = [
     id: 1,
     Icon: VkIcon,
     label: "ВКонтакте",
-    href: "/",
+    href: "https://vk.ru/trak_er",
   },
   {
     id: 2,
     Icon: TelegramIcon,
     label: "Telegram",
-    href: "/",
+    href: "https://t.me/PINABAR",
   },
   {
     id: 3,

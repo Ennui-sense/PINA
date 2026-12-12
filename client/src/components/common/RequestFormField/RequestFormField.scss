@@ -30,15 +30,15 @@
     text-transform: uppercase;
   }
 
-	&__length {
-		color: var(--color-accent-red-60);
-	}
+  &__length {
+    color: var(--color-accent-red-60);
+  }
 
   &__input {
     height: var(--button-height);
     outline: rem(1) solid var(--color-accent-red-40);
     border-radius: var(--border-radius-x-small);
-    padding: 0 0 0 rem(16);
+    padding: 0 rem(16);
     border: none;
     font-weight: 400;
     font-size: rem(16);
@@ -66,11 +66,18 @@
     &--error {
       outline: rem(2) solid var(--color-error);
     }
+
+    &[type="date"] {
+      text-align: left;
+
+      &::-webkit-date-and-time-value {
+        text-align: left;
+      }
+    }
   }
 
   &__textarea {
     resize: none;
-    overflow: hidden;
     height: rem(180);
     padding-block: rem(18);
   }

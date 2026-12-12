@@ -11,10 +11,11 @@ import { useRef } from "react";
 import clsx from "clsx";
 
 interface HeaderProps {
-  variant: "red" | "yellow" | "green";
+  variant: "red" | "yellow" | "green" | "default";
+  withPositionAbsolute?: boolean;
 }
 
-const Header = ({ variant }: HeaderProps) => {
+const Header = ({ variant, withPositionAbsolute = false }: HeaderProps) => {
   const isMobile = useMediaQuery("mobile");
 
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -32,7 +33,10 @@ const Header = ({ variant }: HeaderProps) => {
   };
 
   return (
-    <header className={clsx("header", `header--${variant}`)}>
+    <header
+      className={clsx("header", variant !== "default" && `header--${variant}`)}
+      style={{ position: withPositionAbsolute ? "absolute" : "static" }}
+    >
       <div className="header__inner container">
         <Logo
           className="header__logo"

@@ -8,6 +8,8 @@ import clsx from "clsx";
 
 import type { ChangeEventHandler } from "react";
 
+import { formatDateForInput } from "~/lib/formatDateForInput";
+
 interface RequestFormFieldProps {
   data: RequestField;
   error?: string;
@@ -33,6 +35,11 @@ const RequestFormField = ({
     inputType,
     required,
   } = data;
+
+  const today = new Date();
+
+  const nextYear = new Date(today);
+  nextYear.setFullYear(today.getFullYear() + 1);
 
   const inputProps = {
     id,
@@ -83,8 +90,8 @@ const RequestFormField = ({
             "request-form-field__input",
             error && "request-form-field__input--error",
           )}
-          min={min}
-          max={max}
+          min={inputType === "date" ? formatDateForInput(today) : min}
+          max={inputType === "date" ? formatDateForInput(nextYear) : max}
           maxLength={maxLength}
         />
       )}

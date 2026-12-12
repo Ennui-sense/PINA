@@ -13,7 +13,7 @@
 	width: 100%;
 
 	&--active {
-		border: var(--border);
+		border: rem(2) solid var(--color-accent-red);
 	}
 
 	&::before {

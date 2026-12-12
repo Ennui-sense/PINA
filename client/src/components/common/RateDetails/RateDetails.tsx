@@ -1,5 +1,8 @@
-import clsx from "clsx";
 import "./RateDetails.scss";
+
+import clsx from "clsx";
+
+import { useMediaQuery } from "~/hooks/useMediaQuery";
 
 interface RateDetailsProps {
   title: string;
@@ -14,14 +17,18 @@ const RateDetails = ({
   inclusions,
   className,
 }: RateDetailsProps) => {
+  const isMobile = useMediaQuery("mobile");
+
   return (
     <div className={clsx("rate-details", className)}>
-      <div className="rate-details__header">
-        <p className="rate-details__title h3">{title}</p>
-        <p className="rate-details__price h3">
-          от {price.toLocaleString("ru-Ru")}₽
-        </p>
-      </div>
+      {!isMobile && (
+        <div className="rate-details__header">
+          <p className="rate-details__title h3">{title}</p>
+          <p className="rate-details__price h3">
+            от {price.toLocaleString("ru-Ru")}₽
+          </p>
+        </div>
+      )}
 
       <ul className="rate-details__list">
         {inclusions.map((inclusion) => (
