@@ -25,6 +25,7 @@ const RequestForm = ({ onOpenModal, setSuccess }: RequestFormProps) => {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [commentLength, setCommentLength] = useState<number>(0);
+  const [hasDate, setHasDate] = useState(false);
 
   const submittingRef = useRef(false);
 
@@ -90,7 +91,10 @@ const RequestForm = ({ onOpenModal, setSuccess }: RequestFormProps) => {
       action=""
       onSubmit={handleSubmit}
       noValidate
-      onReset={() => setCommentLength(0)}
+      onReset={() => {
+        setCommentLength(0);
+        setHasDate(false);
+      }}
     >
       <div className="request-form__fields">
         {REQUEST_FIELDS.map((field) => (
@@ -98,11 +102,16 @@ const RequestForm = ({ onOpenModal, setSuccess }: RequestFormProps) => {
             data={field}
             key={field.id}
             error={errors[field.id]}
+            showDatePlaceholder={field.inputType === "date" && !hasDate}
             characterCount={
               field.type === "textarea" ? commentLength : undefined
             }
             onChange={(event) => {
               clearFieldError(field.id);
+
+              if (field.inputType === "date") {
+                setHasDate(Boolean(event.currentTarget.value));
+              }
 
               if (field.type === "textarea") {
                 setCommentLength(event.currentTarget.value.length);

@@ -45,11 +45,6 @@ const RequestResultModal = ({
             loading="lazy"
             className="request-result-modal__image"
           />
-
-          <CrossButton
-            className="request-result-modal__close-button"
-            onClick={onClose}
-          />
         </div>
 
         <div className="request-result-modal__body">
@@ -57,7 +52,6 @@ const RequestResultModal = ({
             id="request-result-modal-title"
             className="request-result-modal__status h3"
             tabIndex={-1}
-            autoFocus
           >
             {isSuccess ? "Успешно!" : "Упс!"}
           </h2>
@@ -70,6 +64,11 @@ const RequestResultModal = ({
               : "Что-то пошло не так, попробуйте ещё раз"}
           </p>
         </div>
+
+        <CrossButton
+          className="request-result-modal__close-button"
+          onClick={onClose}
+        />
       </div>
     </dialog>
   );

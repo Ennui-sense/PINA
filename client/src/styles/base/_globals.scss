@@ -1,6 +1,6 @@
 @use "./../helpers" as *;
 
-html:has(dialog:open) {
+html:has(dialog[open]) {
   background-color: rgba(0, 0, 0, 0.2);
 	overflow: hidden;
 }

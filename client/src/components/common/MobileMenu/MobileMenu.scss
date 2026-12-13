@@ -16,7 +16,7 @@
     display 0.5s allow-discrete,
     overlay 0.5s allow-discrete;
 
-  &:open {
+  &[open] {
     transform: translateX(0);
 
     @starting-style {

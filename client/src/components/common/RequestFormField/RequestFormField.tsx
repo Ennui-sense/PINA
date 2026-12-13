@@ -13,6 +13,7 @@ import { formatDateForInput } from "~/lib/formatDateForInput";
 interface RequestFormFieldProps {
   data: RequestField;
   error?: string;
+  showDatePlaceholder?: boolean;
   characterCount?: number;
   onChange?: ChangeEventHandler<HTMLInputElement | HTMLTextAreaElement>;
 }
@@ -20,6 +21,7 @@ interface RequestFormFieldProps {
 const RequestFormField = ({
   data,
   error,
+  showDatePlaceholder,
   onChange,
   characterCount,
 }: RequestFormFieldProps) => {
@@ -44,7 +46,7 @@ const RequestFormField = ({
   const inputProps = {
     id,
     name: id,
-    placeholder,
+    placeholder: inputType === "date" ? undefined : placeholder,
     onChange,
     "aria-required": required || undefined,
     "aria-invalid": !!error,
@@ -83,17 +85,24 @@ const RequestFormField = ({
           )}
         />
       ) : (
-        <input
-          {...inputProps}
-          type={inputType}
-          className={clsx(
-            "request-form-field__input",
-            error && "request-form-field__input--error",
+        <div className="request-form-field__control">
+          <input
+            {...inputProps}
+            type={inputType}
+            className={clsx(
+              "request-form-field__input",
+              error && "request-form-field__input--error",
+            )}
+            min={inputType === "date" ? formatDateForInput(today) : min}
+            max={inputType === "date" ? formatDateForInput(nextYear) : max}
+            maxLength={maxLength}
+          />
+          {showDatePlaceholder && (
+            <span className="request-form-field__date-placeholder" aria-hidden="true">
+              {placeholder}
+            </span>
           )}
-          min={inputType === "date" ? formatDateForInput(today) : min}
-          max={inputType === "date" ? formatDateForInput(nextYear) : max}
-          maxLength={maxLength}
-        />
+        </div>
       )}
 
       {error && (

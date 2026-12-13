@@ -3,6 +3,7 @@
 .request-form-field {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 
   @for $i from 1 through 6 {
     &:nth-child(#{$i}) {
@@ -30,7 +31,27 @@
     color: var(--color-accent-red-60);
   }
 
+  &__control {
+    position: relative;
+    display: flex;
+  }
+
+  &__date-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding-inline: rem(16);
+    border-radius: var(--border-radius-x-small);
+    background-color: var(--color-light);
+    color: var(--color-accent-red-60);
+    font-size: fluid(16, 14);
+    font-weight: 400;
+    pointer-events: none;
+  }
+
   &__input {
+    min-width: 0;
     height: var(--button-height);
     outline: rem(1) solid var(--color-accent-red-40);
     border-radius: var(--border-radius-x-small);
@@ -41,6 +62,7 @@
     font-weight: 500;
     color: var(--color-accent-red);
     background-color: var(--color-light);
+    width: 100%;
 
     @include hover(false) {
       outline-width: rem(2);
@@ -48,6 +70,10 @@
 
     &:focus {
       outline-width: rem(1);
+    }
+
+    &:is(:focus, :invalid) + .request-form-field__date-placeholder {
+      display: none;
     }
 
     &::placeholder {
@@ -60,10 +86,13 @@
     }
 
     &[type="date"] {
+      -webkit-appearance: none;
+      appearance: none;
       text-align: left;
 
       &::-webkit-date-and-time-value {
         text-align: left;
+        margin: 0;
       }
     }
   }

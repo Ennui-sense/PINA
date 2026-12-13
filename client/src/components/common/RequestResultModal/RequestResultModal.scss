@@ -26,11 +26,14 @@
     }
   }
 
+  &__inner {
+    position: relative;
+  }
+
   &__poster {
     @include flex-center;
 
     border-radius: var(--border-radius);
-    position: relative;
     padding-block: rem(10);
     margin-bottom: rem(20);
   }
