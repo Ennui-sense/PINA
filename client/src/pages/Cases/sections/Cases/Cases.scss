@@ -6,6 +6,7 @@
   &__list {
     position: relative;
     display: grid;
+		grid-auto-rows: 1fr;
     column-gap: rem(20);
     row-gap: rem(40);
     padding-block: rem(40) 0;
@@ -15,6 +16,10 @@
       row-gap: rem(8);
     }
   }
+
+	&__item {
+		display: flex;
+	}
 
   &__details {
     grid-column: 1 / -1;

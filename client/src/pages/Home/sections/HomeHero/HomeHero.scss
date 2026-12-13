@@ -4,11 +4,7 @@
   height: 100vh;
   position: relative;
 	isolation: isolate;
-  margin-bottom: rem(60);
-
-	@include tablet {
-		margin-bottom: rem(24);
-	}
+  margin-bottom: fluid(60, 24);
 
   &__image {
     position: absolute;
@@ -42,19 +38,7 @@
   &__inner {
     display: flex;
     height: 100%;
-    padding-bottom: rem(100);
-
-    @include desktop-l {
-      padding-bottom: rem(60);
-    }
-
-    @include tablet {
-      padding-bottom: rem(48);
-    }
-
-    @include mobile-s {
-      padding-bottom: rem(40);
-    }
+    padding-bottom: fluid(100, 40);
   }
 
   &__logo {

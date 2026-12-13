@@ -4,7 +4,11 @@ import Link from "~/components/ui/Link/Link";
 
 import glassesImageSrc from "~/assets/images/glasses.png";
 
+import { useMediaQuery } from "~/hooks/useMediaQuery";
+
 const NotFoundPage = () => {
+  const isMobile = useMediaQuery("mobile");
+
   return (
     <>
       <title>PINA. | Страница не найдена</title>
@@ -31,7 +35,11 @@ const NotFoundPage = () => {
                 </p>
               </div>
 
-              <Link withArrow className="not-found__link" href="/">
+              <Link
+                withArrow={isMobile ? undefined : true}
+                className="not-found__link"
+                href="/"
+              >
                 На главную
               </Link>
             </div>

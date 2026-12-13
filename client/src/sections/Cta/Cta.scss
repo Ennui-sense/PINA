@@ -9,18 +9,8 @@
   }
 
   &__image {
-    width: rem(750);
+    width: fluid(750, 450);
     height: auto;
-    margin-bottom: rem(-80);
-
-    @include desktop-l {
-      margin-bottom: rem(-60);
-      width: rem(600);
-    }
-
-    @include tablet {
-      margin-bottom: rem(-40);
-      width: rem(450);
-    }
+    margin-bottom: calc(-1 * fluid(80, 40));;
   }
 }

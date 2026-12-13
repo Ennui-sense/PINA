@@ -4,16 +4,8 @@
   &__inner {
     display: flex;
     flex-direction: column;
-    row-gap: rem(80);
+    row-gap: fluid(80, 32);
     align-items: center;
-
-    @include desktop-l {
-      row-gap: rem(48);
-    }
-
-    @include tablet {
-      row-gap: rem(32);
-    }
 
     @include mobile-s {
       flex-direction: column;

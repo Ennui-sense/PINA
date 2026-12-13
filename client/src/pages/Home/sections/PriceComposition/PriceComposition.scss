@@ -12,28 +12,12 @@
 	}
 
 	&__item {
-		font-size: rem(24);
-		padding-block: rem(32);
+		font-size: fluid(24, 16);
+		padding-block: fluid(32, 20);
 		display: flex;
 		align-items: center;
-		column-gap: rem(32);
+		column-gap: fluid(32, 24);
 		position: relative;
-
-		@include desktop-l {
-			font-size: rem(20);
-			column-gap: rem(28);
-		}
-
-		@include tablet {
-			font-size: rem(18);
-			column-gap: rem(24);
-			padding-block: rem(24);
-		}
-
-		@include mobile {
-			font-size: rem(16);
-			column-gap: rem(20);
-		}
 
 		&::before {
 			@include square(rem(16));

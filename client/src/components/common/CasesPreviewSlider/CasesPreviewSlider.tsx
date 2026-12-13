@@ -33,7 +33,7 @@ const CasesPreviewSlider = ({ cases }: CasesPreviewSliderProps) => (
     >
       {cases.map((caseData) => (
         <SwiperSlide className="cases-preview-slider__slide" key={caseData.id}>
-          <CaseCard data={caseData} isPreviewCard/>
+          <CaseCard data={caseData} isPreview/>
         </SwiperSlide>
       ))}
     </Swiper>

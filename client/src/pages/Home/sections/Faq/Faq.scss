@@ -8,19 +8,10 @@
 	}
 
 	&__item {
-		max-width: rem(750);
-		padding: rem(32) rem(70);
+		max-width: fluid(750, 550);
+		padding: fluid(32, 20) fluid(70, 48);
 		position: relative;
 		counter-increment: index 1;
-
-		@include desktop-l {
-			max-width: rem(650);
-		}
-
-		@include tablet {
-			max-width: rem(550);
-			padding: rem(20) rem(48);
-		}
 
 		@include mobile {
 			max-width: 100%;

@@ -26,8 +26,8 @@ export const requestSchema = z.object({
       "Введите количество гостей от 1 до 999",
     ),
 
-  eventFormat: z.string().trim().max(100, "Максимум 100 символов"),
-  comment: z.string().trim().max(800, "Максимум 800 символов"),
+  eventFormat: z.string().trim().max(70, "Максимум 70 символов"),
+  comment: z.string().trim().max(500, "Максимум 500 символов"),
 });
 
 export type RequestFormValues = z.infer<typeof requestSchema>;

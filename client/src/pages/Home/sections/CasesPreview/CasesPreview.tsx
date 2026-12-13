@@ -31,7 +31,7 @@ const CasesPreview = ({ cases }: CasesPreviewProps) => {
           <ul className="cases-preview__list">
             {cases.map((caseData) => (
               <li className="cases-preview__item" key={caseData.id}>
-                <CaseCard data={caseData} isPreviewCard />
+                <CaseCard data={caseData} isPreview />
               </li>
             ))}
           </ul>

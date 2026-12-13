@@ -2,15 +2,7 @@
 
 .about-bar {
   &__text {
-    max-width: rem(650);
-
-    @include desktop-l {
-      max-width: rem(500);
-    }
-
-    @include tablet {
-      max-width: rem(300)
-    }
+    max-width: fluid(650, 300);
 
 		@include mobile-s {
 			max-width: 100%;

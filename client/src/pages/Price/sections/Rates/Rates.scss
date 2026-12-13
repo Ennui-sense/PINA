@@ -13,12 +13,8 @@
 	&__cards {
 		display: flex;
 		flex-direction: column;
-		row-gap: rem(30);
+		row-gap: fluid(30, 16);
 		flex-shrink: 0;
-
-		@include mobile {
-			row-gap: rem(16);
-		}
 	}
 
 	&__details {

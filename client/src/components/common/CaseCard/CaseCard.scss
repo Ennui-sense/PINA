@@ -53,7 +53,7 @@
 
       .case-card__media {
         position: absolute;
-				inset: 0;
+        inset: 0;
         height: 100%;
         max-width: 100%;
         z-index: -1;
@@ -84,7 +84,7 @@
 
       &.case-card--active {
         background: none;
-				outline: rem(3) solid var(--color-accent-red);
+        outline: rem(3) solid var(--color-accent-red);
       }
     }
   }
@@ -159,6 +159,10 @@
 
   &__title {
     margin-bottom: rem(12);
+  }
+
+  &__button {
+		@include stretched-button;
   }
 
   &__description {

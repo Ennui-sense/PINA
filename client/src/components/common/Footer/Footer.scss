@@ -4,15 +4,7 @@
   background-color: var(--color-accent-red);
   color: var(--color-accent-yellow);
   border-radius: var(--border-radius-x-large) var(--border-radius-x-large) 0 0;
-  padding-block: rem(80) rem(40);
-
-  @include tablet {
-    padding-block: rem(48) rem(24);
-  }
-
-  @include mobile-s {
-    padding-block: rem(40) rem(24);
-  }
+  padding-block: fluid(80, 40) fluid(40, 24);
 
   &__top {
     display: flex;
@@ -92,7 +84,6 @@
 
 		@include mobile-s {
 			flex-direction: column;
-			// row-gap: rem(12);
 			align-items: start;
 		}
   }

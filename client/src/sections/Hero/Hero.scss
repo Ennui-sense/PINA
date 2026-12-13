@@ -34,15 +34,7 @@
   }
 
   &__body {
-    max-width: rem(750);
-
-		@include desktop {
-			max-width: rem(600);
-		}
-		
-		@include tablet {
-			max-width: rem(400);
-		}
+    max-width: fluid(750, 400);
 
 		@include mobile {
 			max-width: 100%;
@@ -59,16 +51,8 @@
 
   &__image {
     object-fit: contain;
-    width: rem(400);
+		width: fluid(400, 200);
 		height: auto;
-		
-		@include desktop-l {
-			width: rem(300);
-		}
-
-		@include tablet {
-			width: rem(200);
-		}
 
 		@include mobile {
 			width: 80%;

@@ -7,7 +7,7 @@ import CaseCard from "~/components/common/CaseCard/CaseCard";
 
 import { type Case } from "~/data/cases";
 
-import { useState, useEffect, useRef, Fragment } from "react";
+import { useState, Fragment } from "react";
 
 import { useMediaQuery } from "~/hooks/useMediaQuery";
 
@@ -29,31 +29,6 @@ const Cases = ({ cases }: CasesProps) => {
     () => cases[0]?.id ?? null,
   );
 
-  const listRef = useRef<HTMLUListElement>(null);
-
-  useEffect(() => {
-    const list = listRef.current;
-
-    if (!list) return;
-
-    const syncHeights = () => {
-      const items = Array.from(
-        list.querySelectorAll(".case-card"),
-      ) as HTMLElement[];
-
-      console.log(items.map((item) => item.offsetHeight));
-
-      const maxHeight = Math.max(...items.map((item) => item.offsetHeight));
-      items.forEach((item) => (item.style.height = `${maxHeight}px`));
-    };
-
-    syncHeights();
-
-    window.addEventListener("resize", syncHeights);
-
-    return () => window.removeEventListener("resize", syncHeights);
-  }, []);
-
   const columnsCount = isTablet ? 1 : 3;
 
   const activeCaseIndex = cases.findIndex(
@@ -62,13 +37,9 @@ const Cases = ({ cases }: CasesProps) => {
 
   const activeCase = cases[activeCaseIndex];
 
-  const activeRowEnd =
-    activeCaseIndex === -1
-      ? -1
-      : Math.min(
-          (Math.floor(activeCaseIndex / columnsCount) + 1) * columnsCount,
-          cases.length,
-        ) - 1;
+  const activeRow = Math.floor(activeCaseIndex / columnsCount) + 1;
+
+  const activeRowEnd = Math.min(activeRow * columnsCount, cases.length) - 1;
 
   const handleClick = (id: string) => {
     setActiveCaseId((prevId) => (prevId === id ? null : id));
@@ -95,8 +66,10 @@ const Cases = ({ cases }: CasesProps) => {
               className="cases__list"
               style={{
                 gridTemplateColumns: `repeat(${columnsCount}, minmax(0, 1fr))`,
+                gridTemplateRows: activeCase
+                  ? `repeat(${activeRow}, 1fr) auto`
+                  : undefined,
               }}
-              ref={listRef}
             >
               {cases.map((caseData, index) => (
                 <Fragment key={caseData.id}>
@@ -104,7 +77,7 @@ const Cases = ({ cases }: CasesProps) => {
                     <CaseCard
                       data={caseData}
                       onClick={() => handleClick(caseData.id)}
-                      isActiveCase={caseData.id === activeCaseId}
+                      isActive={caseData.id === activeCaseId}
                     />
                   </motion.li>
 

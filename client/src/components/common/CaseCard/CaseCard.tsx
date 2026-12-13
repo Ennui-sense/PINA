@@ -7,15 +7,15 @@ import type { Case } from "~/data/cases";
 interface CaseCardProps {
   data: Case;
   onClick?: () => void;
-  isActiveCase?: boolean;
-  isPreviewCard?: boolean;
+  isActive?: boolean;
+  isPreview?: boolean;
 }
 
 const CaseCard = ({
   data,
   onClick,
-  isActiveCase,
-  isPreviewCard,
+  isActive,
+  isPreview,
 }: CaseCardProps) => {
   const { imageSrc, title, description, date } = data;
 
@@ -23,10 +23,9 @@ const CaseCard = ({
     <article
       className={clsx(
         "case-card",
-        isActiveCase && "case-card--active",
-        isPreviewCard && "case-card--preview",
+        isActive && "case-card--active",
+        isPreview && "case-card--preview",
       )}
-      onClick={onClick}
     >
       <div className="case-card__inner">
         <div className="case-card__media">
@@ -38,12 +37,26 @@ const CaseCard = ({
             height={300}
             loading="lazy"
             decoding="async"
+						crossOrigin="anonymous"
           />
         </div>
 
         <div className="case-card__body">
           <p className="case-card__date">{date}</p>
-          <h3 className="case-card__title">{title}</h3>
+          <h3 className="case-card__title">
+            {onClick ? (
+              <button
+                type="button"
+                className="case-card__button"
+                onClick={onClick}
+                aria-expanded={isActive}
+              >
+                {title}
+              </button>
+            ) : (
+              title
+            )}
+          </h3>
           <p className="case-card__description">{description}</p>
         </div>
       </div>

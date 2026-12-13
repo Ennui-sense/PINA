@@ -30,11 +30,7 @@
   }
 
   &__header {
-    margin-bottom: rem(40);
-
-		@include mobile {
-			margin-bottom: rem(20);
-		}
+    margin-bottom: fluid(40, 20);
   }
 
   &__date {

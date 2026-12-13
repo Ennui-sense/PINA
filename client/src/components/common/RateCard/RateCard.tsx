@@ -17,11 +17,7 @@ const RateCard = ({
   isActive,
 }: RateCardProps) => {
   return (
-    <button
-      className={clsx("rate-card", isActive && "rate-card--active")}
-      onClick={onClick}
-      type="button"
-    >
+    <article className={clsx("rate-card", isActive && "rate-card--active")}>
       <img
         src={imageSrc}
         alt=""
@@ -32,10 +28,19 @@ const RateCard = ({
       />
 
       <div className="rate-card__body">
-        <h3 className="rate-card__title">{title}</h3>
+        <h3 className="rate-card__title">
+          <button
+            type="button"
+            className="rate-card__button"
+            onClick={onClick}
+            aria-current={isActive}
+          >
+            {title}
+          </button>
+        </h3>
         <p className="rate-card__price">от {price.toLocaleString("ru-Ru")}₽</p>
       </div>
-    </button>
+    </article>
   );
 };
 

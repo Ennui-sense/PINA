@@ -6,35 +6,73 @@
   isolation: isolate;
   display: flex;
   padding-bottom: rem(40);
+	overflow: hidden;
+
+	@include mobile {
+		height: auto;
+		padding-top: rem(60);
+	}
 
   &__inner {
     display: flex;
 		column-gap: rem(150);
-    margin-top: auto;
+    height: 100%;
     width: 100%;
+		align-items: center;
+
+		@include desktop {
+			column-gap: rem(60);
+		}
+
+		@include tablet {
+			flex-direction: column-reverse;
+			row-gap: rem(40);
+		}
   }
 
   &__image {
     object-fit: contain;
     height: 80vh;
+
+		@include desktop {
+			height: 70vh;
+		}
+
+		@include tablet {
+			height: 50vh;
+		}
+
+		@include mobile {
+			height: auto;
+			width: 100%;
+		}
   }
 
   &__info {
     display: flex;
     flex-direction: column;
     row-gap: rem(16);
-		margin-bottom: rem(60);
+		margin-bottom: fluid(60, 40);
   }
 
   &__code {
+		@include fluid-text(144, 92);
+
     font-family: var(--font-family-accent);
     font-weight: 400;
-    font-size: rem(144);
 		line-height: 1.1;
   }
 
 	&__description {
+		@include fluid-text(24, 20);
+
 		max-width: rem(650);
-		font-size: rem(24);
+	}
+
+	&__link {
+		@include mobile {
+			width: 100%;
+			text-align: center;
+		}
 	}
 }

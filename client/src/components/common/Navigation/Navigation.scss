@@ -8,15 +8,7 @@
 
   &--row {
     .navigation__list {
-      column-gap: rem(60);
-
-      @include desktop {
-        column-gap: rem(48);
-      }
-
-      @include mobile {
-        column-gap: rem(32);
-      }
+      column-gap: fluid(60, 32);
     }
 
     .navigation__link {

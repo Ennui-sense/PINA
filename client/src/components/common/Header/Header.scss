@@ -2,21 +2,9 @@
 
 .header {
   z-index: 100;
-  padding-top: rem(100);
+  padding-top: fluid(100, 40);
 	color: var(--color-accent-red);
 	width: 100%;
-
-  @include desktop-l {
-    padding-top: rem(75);
-  }
-
-  @include tablet {
-    padding-top: rem(60);
-  }
-
-  @include mobile {
-    padding-top: rem(40);
-  }
 
 	&--red {
 		background-color: var(--color-accent-red);

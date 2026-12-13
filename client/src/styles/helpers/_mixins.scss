@@ -2,36 +2,36 @@
 @use "functions" as *;
 
 @mixin fluid-text($maxSize: 48, $minSize: 16) {
-	font-size: fluid($maxSize, $minSize);
+  font-size: fluid($maxSize, $minSize);
 }
 
 @mixin flex-center($isInline: false) {
-	@if ($isInline) {
-		display: inline-flex;
-	} @else {
-		display: flex;
-	}
+  @if ($isInline) {
+    display: inline-flex;
+  } @else {
+    display: flex;
+  }
 
-	justify-content: center;
-	align-items: center;
+  justify-content: center;
+  align-items: center;
 }
 
 @mixin button-reset() {
-	border: none;
-	background-color: transparent;
-	padding: 0;
+  border: none;
+  background-color: transparent;
+  padding: 0;
 }
 
 @mixin square($size) {
-	width: $size;
-	height: $size;
+  width: $size;
+  height: $size;
 }
 
 @mixin abs-center {
-	position: absolute;
-	top: 50%;
-	left: 50%;
-	transform: translate(-50%, -50%);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 
 @mixin visually-hidden {
@@ -45,4 +45,28 @@
   clip-path: inset(100%) !important;
   clip: rect(0 0 0 0) !important;
   overflow: hidden !important;
+}
+
+@mixin stretched-button {
+  @include button-reset;
+
+  color: inherit;
+  text-align: left;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    &::after {
+      outline: rem(2) solid var(--color-accent-red);
+      outline-offset: rem(4);
+      border-radius: var(--border-radius);
+    }
+  }
 }
