@@ -15,7 +15,7 @@ export type Case = {
   };
 };
 
-import { sanity } from "~/lib/sanity";
+import { fetchItems } from "~/lib/sanity";
 
 const casesQuery = `
   *[_type == "caseItem"] | order(sortOrder asc, _createdAt asc) {
@@ -55,5 +55,5 @@ const casesQuery = `
 `;
 
 export function getCases() {
-  return sanity.fetch<Case[]>(casesQuery);
+  return fetchItems<Case>(casesQuery);
 }

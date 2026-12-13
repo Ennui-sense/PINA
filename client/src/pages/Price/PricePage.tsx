@@ -27,7 +27,13 @@ const PricePage = () => {
         variant="green"
       />
 
-      <Rates rates={rates}/>
+      {rates?.length ? (
+        <Rates rates={rates} />
+      ) : (
+        <p className="container">
+          Тарифы временно недоступны. Оставьте заявку, и мы рассчитаем стоимость.
+        </p>
+      )}
       <Cta />
       <Request />
     </MainLayout>

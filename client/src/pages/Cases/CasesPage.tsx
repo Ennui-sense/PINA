@@ -25,7 +25,13 @@ const CasesPage = () => {
         variant="yellow"
       />
 
-      <Cases cases={cases} />
+      {cases?.length ? (
+        <Cases cases={cases} />
+      ) : (
+        <p className="container">
+          Кейсы временно недоступны. <a href="/cases">Попробовать ещё раз</a>
+        </p>
+      )}
     </MainLayout>
   );
 };

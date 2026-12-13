@@ -6,18 +6,18 @@ export type Rate = {
   inclusions: string[] 
 };
 
-import { sanity } from "~/lib/sanity";
+import { fetchItems } from "~/lib/sanity";
 
 const ratesQuery = `
   *[_type == "rateItem"] | order(price asc, _createdAt asc) {
     "id": _id,
     title,
     price,
-		inclusions,
+    "inclusions": coalesce(inclusions, []),
 		"imageSrc": image.asset->url
   }
 `;
 
 export function getRates() {
-  return sanity.fetch<Rate[]>(ratesQuery);
+  return fetchItems<Rate>(ratesQuery);
 }

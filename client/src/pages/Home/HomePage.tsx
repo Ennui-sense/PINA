@@ -24,7 +24,7 @@ const HomePage = () => {
 
       <HomeHero />
       <AboutBar />
-      <CasesPreview cases={cases}/>
+      {cases?.length ? <CasesPreview cases={cases} /> : null}
       <Faq />
       <PriceComposition />
       <Cta />

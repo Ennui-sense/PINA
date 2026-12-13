@@ -3,6 +3,7 @@
 .env.*
 !.env.example
 !.env.*.example
+pina-telegram.php
 
 # Dependencies and generated files
 node_modules/
