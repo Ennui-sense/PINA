@@ -1,7 +1,10 @@
 @use "~/styles/helpers" as *;
 
 .rates {
+	overflow-anchor: none;
+
 	&__inner {
+		position: relative;
 		display: flex;
 		column-gap: rem(40);
 		
@@ -17,7 +20,24 @@
 		flex-shrink: 0;
 	}
 
+	&__panel {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+
+		@include tablet {
+			display: block;
+			overflow: hidden;
+			border-radius: var(--border-radius);
+			box-shadow: var(--box-shadow);
+		}
+	}
+
 	&__details {
 		width: 100%;
+
+		@include tablet {
+			box-shadow: none;
+		}
 	}
 }

@@ -5,6 +5,7 @@
   width: rem(480);
   border-radius: var(--border-radius);
   padding: rem(12) rem(12) rem(40);
+	max-width: calc(100% - 2 * var(--container-padding-x));
 
   &::backdrop {
     background-color: rgba(0, 0, 0, 0.2);
